@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Trợ lý Toán 12: tra cứu công thức, cấu trúc đề thi tốt nghiệp THPT 2027, luyện nhanh theo 3 dạng câu hỏi.">
+<meta name="theme-color" content="#2f6fbd">
+<title>Trợ lý Toán 12 · Ôn thi tốt nghiệp THPT 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f5f8fc; --panel:#ffffff; --ink:#1c2a3a; --muted:#5b6b7f; --line:#dde5ef;
+  --brand:#2f6fbd; --brand-soft:#e6effa; --brand-ink:#1d4f8f;
+  --ok:#1f8a5b; --ok-soft:#e3f4ec; --bad:#c2410c; --bad-soft:#fdeee6; --warn:#a16207; --warn-soft:#fdf5dc;
+  --l1:#2f7d5b; --l1s:#e4f3ec; --l2:#2f6fbd; --l2s:#e6effa; --l3:#a3480f; --l3s:#fcebdd;
+  --radius:14px; --shadow:0 1px 2px rgba(20,40,70,.06),0 4px 16px rgba(20,40,70,.05);
+  --fs:17px; --side:280px;
+}
+[data-theme="dark"]{
+  --bg:#0f1621; --panel:#172131; --ink:#e4ebf4; --muted:#9aabc0; --line:#27354a;
+  --brand:#6ea8ee; --brand-soft:#1c2d45; --brand-ink:#a9cdf7;
+  --ok:#5cc897; --ok-soft:#163327; --bad:#f08a5d; --bad-soft:#3a2219; --warn:#e5b94c; --warn-soft:#352c14;
+  --l1:#6fd3a5; --l1s:#173327; --l2:#8bbcf2; --l2s:#1c2d45; --l3:#f2a46e; --l3s:#3a2618;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--brand-ink);text-decoration:none;white-space:nowrap}
+.logo .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:1.1rem}
+.topsearch-old{flex:1;max-width:560px;position:relative}
+.topsearch input{width:100%;padding:.5rem .9rem .5rem 2.3rem;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.topsearch .ico{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.kbd{font-size:.7rem;border:1px solid var(--line);border-radius:5px;padding:0 .35rem;color:var(--muted);position:absolute;right:.8rem;top:50%;transform:translateY(-50%)}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:.35rem .6rem;min-width:40px;min-height:40px}
+.iconbtn:hover{background:var(--brand-soft)}
+.menubtn{display:none}
+.spacer{flex:1}
+
+/* ---------- layout ---------- */
+.layout{display:flex;min-height:calc(100vh - var(--topH,58px))}
+.side{width:var(--side);flex-shrink:0;border-right:1px solid var(--line);background:var(--panel);position:sticky;top:var(--topH,58px);height:calc(100vh - var(--topH,58px));overflow-y:auto;padding:1rem .75rem 2rem}
+.side h4{margin:1rem .6rem .35rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.side a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.93rem;line-height:1.35}
+.side a:hover{background:var(--brand-soft)}
+.side a.active{background:var(--brand);color:#fff}
+.side a .num{display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);font-size:.78rem;font-weight:700}
+.side a.active .num{background:rgba(255,255,255,.25);color:#fff}
+.side a .pct{margin-left:auto;font-size:.72rem;color:var(--muted)}
+.side a.active .pct{color:#e6effa}
+main{flex:1;min-width:0;padding:1.5rem clamp(1rem,3vw,2.5rem) 4rem;max-width:1040px}
+.backdrop{display:none}
+
+/* ---------- generic ---------- */
+h1{font-size:1.7rem;line-height:1.3;margin:.2rem 0 .6rem}
+h2{font-size:1.3rem;margin:1.8rem 0 .7rem}
+h3{font-size:1.08rem;margin:0}
+.lead{color:var(--muted);margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.2rem}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:600;padding:.12rem .55rem;border-radius:999px;white-space:nowrap}
+.lv1{background:var(--l1s);color:var(--l1)} .lv2{background:var(--l2s);color:var(--l2)} .lv3{background:var(--l3s);color:var(--l3)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:.4rem .8rem;font-size:.88rem;min-height:38px;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--brand-soft)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.btn.saved{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.muted{color:var(--muted)}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:.3rem}
+.crumbs a{color:var(--muted)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0 1rem}
+.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.3rem .9rem;font-size:.88rem}
+.tabs button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty{text-align:center;padding:2rem 1rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--panel);padding:.55rem 1rem;border-radius:10px;font-size:.9rem;transition:.25s;z-index:99;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- home ---------- */
+.hero{background:linear-gradient(135deg,var(--brand-soft),var(--panel));border:1px solid var(--line);border-radius:20px;padding:clamp(1.2rem,4vw,2.2rem)}
+.hero h1{font-size:clamp(1.5rem,4vw,2.1rem)}
+.bigsearch{position:relative;margin-top:1rem}
+.bigsearch input{width:100%;font-size:1.1rem;padding:.9rem 1rem .9rem 3rem;border-radius:14px;border:2px solid var(--brand);background:var(--panel)}
+.bigsearch .ico{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.25rem .75rem;font-size:.85rem}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.countdown{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem;align-items:center}
+.cd-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.4rem .8rem;text-align:center;min-width:70px}
+.cd-box b{display:block;font-size:1.5rem;line-height:1.2;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.cd-box span{font-size:.72rem;color:var(--muted)}
+.chapcard{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--ink);transition:.15s}
+.chapcard:hover{border-color:var(--brand);transform:translateY(-2px)}
+.chapcard .emoji{font-size:1.5rem}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:999px}
+.stat{display:flex;flex-direction:column}
+.stat b{font-size:1.6rem;color:var(--brand-ink)}
+
+/* ---------- topic ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1.2rem}
+.toc a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink);background:var(--panel)}
+.toc a:hover{border-color:var(--brand)}
+.topic{margin-bottom:1.1rem;scroll-margin-top:calc(var(--topH,58px) + 14px)}
+.topic-head{display:flex;align-items:flex-start;gap:.6rem;flex-wrap:wrap}
+.topic-head h3{flex:1;min-width:200px;font-size:1.12rem}
+.topic-body{margin-top:.6rem}
+.topic-body p{margin:.45rem 0}
+.topic-body ul,.topic-body ol{margin:.4rem 0;padding-left:1.3rem}
+.topic-body li{margin:.2rem 0}
+.topic-actions{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.formula{position:relative;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:.6rem 2.8rem .6rem .9rem;margin:.55rem 0;overflow-x:auto}
+.formula .copy{position:absolute;right:.4rem;top:.4rem;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:.75rem;padding:.15rem .45rem}
+.formula .copy:hover{background:var(--brand-soft)}
+.formula .fname{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.15rem}
+.tip{border-radius:10px;padding:.6rem .9rem;margin:.6rem 0;font-size:.95rem}
+.tip.casio{background:var(--warn-soft);border:1px dashed var(--warn)}
+.tip.note{background:var(--bad-soft);border:1px dashed var(--bad)}
+.tip.ex{background:var(--ok-soft);border:1px dashed var(--ok)}
+.tip b.t{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.tip.casio b.t{color:var(--warn)} .tip.note b.t{color:var(--bad)} .tip.ex b.t{color:var(--ok)}
+table.tb{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.92rem}
+table.tb th,table.tb td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+table.tb th{background:var(--brand-soft);color:var(--brand-ink)}
+.tablewrap{overflow-x:auto}
+mark{background:#ffe58a;color:#1c2a3a;border-radius:3px;padding:0 .1em}
+.katex{font-size:1.06em}
+.katex-display{margin:.3em 0;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
+
+/* ---------- search results ---------- */
+.result{display:block;text-decoration:none;color:var(--ink);margin-bottom:.6rem}
+.result:hover{border-color:var(--brand)}
+.result .where{font-size:.8rem;color:var(--muted)}
+.result .snip{font-size:.92rem;color:var(--muted);margin-top:.2rem}
+
+/* ---------- quiz ---------- */
+.q{margin-bottom:1rem}
+.q .qtype{font-size:.75rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.05em}
+.q .stem{margin:.35rem 0 .6rem}
+.opts{display:grid;gap:.45rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:.55rem .8rem;min-height:44px}
+.opt:hover{border-color:var(--brand)}
+.opt .lt{font-weight:700;color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tf{width:100%;border-collapse:collapse}
+.tf td{border-top:1px solid var(--line);padding:.5rem .3rem;vertical-align:middle}
+.tf td:first-child{width:100%}
+.tfb{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.25rem .7rem;margin-left:.3rem;min-width:44px;min-height:38px}
+.tfb.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.tfb.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.tfb.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.short{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.short input{width:9rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-variant-numeric:tabular-nums}
+.short input.right{border-color:var(--ok);background:var(--ok-soft)}
+.short input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.sol{margin-top:.7rem;padding:.7rem .9rem;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:none}
+.sol.show{display:block}
+.verdict{font-weight:700;margin-bottom:.2rem}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.scorebar{position:sticky;bottom:0;margin-top:1rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+
+/* ---------- exam ---------- */
+.part{border-left:5px solid var(--brand)}
+.part h3{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.score-tbl td:last-child{font-weight:700;color:var(--brand-ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .menubtn{display:inline-block}
+  .side{position:fixed;left:0;top:var(--topH,58px);z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 30px rgba(0,0,0,.15)}
+  body.nav-open .side{transform:none}
+  body.nav-open .backdrop{display:block;position:fixed;inset:var(--topH,58px) 0 0 0;background:rgba(10,20,35,.35);z-index:35}
+  .logo .txt{display:none}
+  .kbd{display:none}
+}
+@media (max-width:520px){
+  :root{--fs:16px}
+  main{padding:1rem .85rem 4rem}
+  .card{padding:.95rem}
+  .formula{padding-right:2.6rem}
+}
+@media print{
+  .topbar,.side,.topic-actions,.copy,.scorebar{display:none!important}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;break-inside:avoid}
+}
+.stats{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.stats .stat b{font-size:1.25rem}.stats .card{padding:.7rem}.stats .muted{font-size:.8rem;line-height:1.3}}
+[data-theme="dark"] .btn.primary,[data-theme="dark"] .tabs button.active,[data-theme="dark"] .side a.active,[data-theme="dark"] .msg.me{color:#0f1621}
+[data-theme="dark"] .side a.active .num{color:#0f1621}
+
+/* ---------- tra cứu nhanh bằng 2 thanh chọn ---------- */
+.quick{flex:1;display:flex;gap:.5rem;max-width:680px;min-width:0}
+.sel{flex:1;min-width:0;position:relative;display:block}
+.sel-lb{position:absolute;left:.85rem;top:.2rem;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);pointer-events:none}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:1.05rem 2rem .3rem .85rem;font-size:.92rem;min-height:46px;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.sel::after{content:"▾";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.sel select:hover{border-color:var(--brand)}
+.sel select:disabled{opacity:.55;cursor:not-allowed}
+.sel select option,.sel select optgroup{background:var(--panel);color:var(--ink)}
+.quickhero{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem;margin-top:1rem;align-items:stretch}
+.quickhero .sel select{min-height:58px;font-size:1.02rem;border:2px solid var(--brand);background:var(--panel);padding-top:1.25rem}
+.quickhero .sel-lb{top:.35rem;font-size:.72rem}
+.quickhero .btn{min-height:58px;padding:0 1.2rem;font-size:1rem;justify-content:center}
+.smallsearch{position:relative;margin-top:.8rem}
+.smallsearch input{width:100%;padding:.6rem .9rem .6rem 2.4rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.smallsearch .ico{position:absolute;left:.8rem;top:50%;transform:translateY(-50%)}
+.chips .chip{text-decoration:none;color:var(--ink)}
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap}
+  .quick{order:9;flex-basis:100%;max-width:none}
+  .topbar .spacer-m{flex:1}
+}
+@media (max-width:620px){
+  .quickhero{grid-template-columns:1fr}
+}
+.sol .steps{margin:.3rem 0 0;padding-left:1.3rem}
+.sol .steps li{margin:.25rem 0}
+.sol .soltitle{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:.4rem}
+
+/* ---------- đa thiết bị ---------- */
+.chap-layout{display:block}
+.chap-aside{display:none}
+.quizpick{display:flex;gap:.6rem;align-items:stretch;margin:.8rem 0 1.2rem;flex-wrap:wrap}
+.quizpick .sel{flex:1;min-width:240px}
+.quizpick .sel select{background:var(--panel);border:2px solid var(--brand);min-height:52px}
+.quizpick .btn{min-height:52px;padding:0 1.1rem}
+.bnav{display:none}
+.steps li{line-height:1.7}
+/* màn hình lớn (laptop rộng, máy bàn): thêm mục lục bám bên phải */
+@media (min-width:1280px){
+  main{max-width:1320px}
+  .chap-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:1.8rem;align-items:start}
+  .chap-aside{display:block;position:sticky;top:calc(var(--topH,58px) + 1rem)}
+  .aside-in{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem;max-height:calc(100vh - var(--topH,58px) - 2rem);overflow:auto}
+  .aside-h{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+  .chap-aside a:not(.btn){display:flex;gap:.5rem;padding:.4rem .5rem;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.88rem;line-height:1.35}
+  .chap-aside a:not(.btn):hover{background:var(--brand-soft)}
+  .chap-aside a.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+  .chap-aside a span{flex-shrink:0;width:1.4rem;height:1.4rem;border-radius:6px;display:grid;place-items:center;background:var(--bg);font-size:.75rem;color:var(--muted)}
+  .chap-aside a.done span{background:var(--ok-soft);color:var(--ok)}
+  .chap-main .toc{display:none}
+  .chap-main .tabs .btn.primary{display:none}
+  .grid.g2{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1700px){ :root{--side:300px} main{max-width:1440px} }
+/* máy tính bảng & điện thoại: thanh điều hướng dưới cùng */
+@media (max-width:900px){
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--panel);border-top:1px solid var(--line);padding:.25rem .25rem calc(.25rem + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(20,40,70,.08)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:.05rem;padding:.3rem 0;min-height:52px;justify-content:center;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;border-radius:10px}
+  .bnav a span{font-size:1.25rem;line-height:1.1}
+  .bnav a.on{color:var(--brand);background:var(--brand-soft)}
+  main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .scorebar{bottom:calc(64px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .side{height:auto;bottom:calc(60px + env(safe-area-inset-bottom));padding-bottom:1rem}
+  body.nav-open .backdrop{bottom:calc(60px + env(safe-area-inset-bottom))}
+  .menubtn{display:none}
+  /* vùng chạm đủ lớn cho ngón tay */
+  .tabs button,.formula .copy,.chip,.toc a{min-height:40px;display:inline-flex;align-items:center}
+  .formula{padding-right:3.2rem}
+  .formula .copy{padding:.2rem .55rem}
+  .topic-actions .btn{min-height:44px}
+}
+@media (max-width:520px){
+  .scorebar{padding:.5rem .8rem;gap:.5rem;font-size:.9rem}
+  .scorebar .spacer{display:none}
+  .scorebar .btn{min-height:36px;padding:.2rem .6rem;margin-left:auto}
+  .topic-actions{display:grid;grid-template-columns:1fr 1fr}
+  .topic-actions .btn{justify-content:center;font-size:.84rem}
+  .topic-actions .btn[data-link]{grid-column:1/-1}
+  .opt{padding:.65rem .8rem}
+  .tf td{padding:.55rem .2rem}
+  .tfb{min-width:46px;min-height:44px}
+  h1{font-size:1.45rem}
+  .crumbs{font-size:.8rem}
+}
+/* điện thoại xoay ngang: thu gọn thanh trên */
+@media (max-height:500px) and (orientation:landscape){
+  .topbar{position:static}
+  .side{top:0}
+}
+
+/* công thức: nhãn và nút chép nằm trên một hàng, công thức bên dưới không bị nút che */
+.formula{padding:.5rem .8rem .55rem}
+.formula .fhead{display:flex;align-items:flex-start;gap:.5rem;justify-content:space-between}
+.formula .fname{flex:1;margin:0}
+.formula .copy{position:static;flex-shrink:0}
+@media (max-width:900px){.formula{padding-right:.8rem}}
+@media (max-width:520px){
+  .scorebar .approx{display:none}
+}
+
+.fbody{overflow-x:auto;overflow-y:hidden}
+.formula.shrink .fbody{font-size:.82em}
+.formula.scrollx .fbody{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.formula.scrollx::after{content:"↔ vuốt ngang để xem hết";display:block;font-size:.72rem;color:var(--muted);text-align:right;margin-top:.1rem}
+.fbody .katex-display{overflow:visible;margin:.2em 0}
+.show-m{display:none}
+@media (max-width:520px){
+  .hide-m{display:none}
+  .show-m{display:inline}
+  .scorebar{flex-wrap:nowrap}
+}
+.formula.shrink2 .fbody{font-size:.72em}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menubtn" id="menubtn" aria-label="Mở menu chương">☰</button>
+  <a class="logo" href="#/"><span class="mark">∑</span><span class="txt">Trợ lý Toán 12</span></a>
+  <span class="spacer-m"></span>
+  <div class="quick" role="search" aria-label="Tra cứu nhanh">
+    <label class="sel"><span class="sel-lb">Chương</span><select id="selChap" aria-label="Chọn chương"></select></label>
+    <label class="sel"><span class="sel-lb">Bài / chủ đề</span><select id="selTopic" aria-label="Chọn bài hoặc chủ đề"></select></label>
+  </div>
+  <a class="iconbtn" href="#/tim" title="Tìm theo từ khóa (phím /)" aria-label="Tìm theo từ khóa">🔍</a>
+  <button class="iconbtn" id="fontbtn" title="Đổi cỡ chữ" aria-label="Đổi cỡ chữ">Aa</button>
+  <button class="iconbtn" id="themebtn" title="Chế độ sáng / tối" aria-label="Chế độ sáng tối">🌙</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Danh mục chương"></nav>
+  <div class="backdrop" id="backdrop"></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<nav class="bnav" aria-label="Điều hướng nhanh">
+  <a href="#/" data-k="home"><span>🏠</span>Trang chủ</a>
+  <a href="#" id="bnavMenu" data-k="chuong"><span>📚</span>Chương</a>
+  <a href="#/de-thi" data-k="de-thi"><span>📝</span>Đề thi</a>
+  <a href="#/luyen" data-k="luyen"><span>🎯</span>Luyện</a>
+  <a href="#/so-tay" data-k="so-tay"><span>⭐</span>Sổ tay</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ================== DỮ LIỆU KIẾN THỨC ================== */
+const R = String.raw;
+const F = (tex, name = "") =>
+  `<div class="formula" data-tex="${encodeURIComponent(tex)}"><div class="fhead"><span class="fname">${name}</span><button class="copy" title="Chép công thức (LaTeX)">⧉ Chép</button></div><div class="fbody">$$${tex}$$</div></div>`;
+const CASIO = (h) => `<div class="tip casio"><b class="t">🧮 Mẹo bấm máy</b>${h}</div>`;
+const NOTE = (h) => `<div class="tip note"><b class="t">⚠️ Dễ sai</b>${h}</div>`;
+const EX = (h) => `<div class="tip ex"><b class="t">✍️ Ví dụ</b>${h}</div>`;
+const TB = (head, rows) =>
+  `<div class="tablewrap"><table class="tb"><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>${rows
+    .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("")}</table></div>`;
+
+const CHAPTERS = [];
+
+/* ---------- 1. HÀM SỐ & ỨNG DỤNG ĐẠO HÀM ---------- */
+CHAPTERS.push({
+  id: "ham-so", emoji: "📈", title: "Ứng dụng đạo hàm – Hàm số", grade: "Lớp 12",
+  desc: "Đơn điệu, cực trị, GTLN – GTNN, tiệm cận, khảo sát đồ thị, bài toán tối ưu.",
+  topics: [
+    { id: "don-dieu", title: "Tính đơn điệu (đồng biến, nghịch biến)", level: 1,
+      tags: "dong bien nghich bien don dieu tang giam khoang dong bien bang bien thien dau dao ham",
+      html: R`
+<p>Cho hàm số $y=f(x)$ có đạo hàm trên khoảng $K$.</p>
+<ul>
+<li>$f'(x)\ge 0$ với mọi $x\in K$ (dấu "=" chỉ tại hữu hạn điểm) $\Rightarrow$ $f$ <b>đồng biến</b> trên $K$.</li>
+<li>$f'(x)\le 0$ với mọi $x\in K$ (dấu "=" chỉ tại hữu hạn điểm) $\Rightarrow$ $f$ <b>nghịch biến</b> trên $K$.</li>
+</ul>
+<p><b>Các bước xét tính đơn điệu:</b></p>
+<ol><li>Tìm tập xác định $D$.</li><li>Tính $f'(x)$, tìm các điểm làm $f'(x)=0$ hoặc không xác định.</li><li>Lập bảng biến thiên (bảng xét dấu $f'$).</li><li>Kết luận các khoảng đồng biến, nghịch biến.</li></ol>
+${F(R`y=\frac{ax+b}{cx+d}\ \Rightarrow\ y'=\frac{ad-bc}{(cx+d)^2}`, "Đạo hàm hàm phân thức bậc nhất / bậc nhất")}
+<p>Hàm $y=\dfrac{ax+b}{cx+d}$ đồng biến (nghịch biến) trên <b>từng khoảng xác định</b> khi $ad-bc>0$ ($ad-bc<0$).</p>
+${F(R`a>0;\qquad \Delta_{y'}=b^2-3ac\le 0`, "Hàm bậc ba y = ax³ + bx² + cx + d (a ≠ 0) đồng biến trên ℝ khi và chỉ khi đồng thời")}
+${NOTE(R`Không được viết "hàm số đồng biến trên $(-\infty;1)\cup(2;+\infty)$". Phải viết: đồng biến trên <b>từng khoảng</b> $(-\infty;1)$ và $(2;+\infty)$.`)}
+${EX(R`$y=x^3-3x+1$ có $y'=3x^2-3=0\iff x=\pm1$. Hàm đồng biến trên $(-\infty;-1)$ và $(1;+\infty)$, nghịch biến trên $(-1;1)$.`)}
+` },
+    { id: "cuc-tri", title: "Cực trị của hàm số", level: 1,
+      tags: "cuc tri cuc dai cuc tieu diem cuc tri gia tri cuc tri doi dau dao ham cap hai",
+      html: R`
+<p>Nếu $f'(x)$ <b>đổi dấu</b> khi $x$ đi qua $x_0$ thì $x_0$ là điểm cực trị:</p>
+<ul><li>$f'$ đổi dấu từ $+$ sang $-$: $x_0$ là <b>điểm cực đại</b>, $f(x_0)$ là giá trị cực đại.</li>
+<li>$f'$ đổi dấu từ $-$ sang $+$: $x_0$ là <b>điểm cực tiểu</b>, $f(x_0)$ là giá trị cực tiểu.</li></ul>
+${F(R`f'(x_0)=0,\ f''(x_0)<0`, "Dùng đạo hàm cấp hai: x₀ là điểm cực đại")}
+${F(R`f'(x_0)=0,\ f''(x_0)>0`, "Dùng đạo hàm cấp hai: x₀ là điểm cực tiểu")}
+${F(R`b^2-3ac>0`, "Hàm bậc ba y = ax³ + bx² + cx + d có hai điểm cực trị khi và chỉ khi")}
+${F(R`ab<0`, "Hàm trùng phương y = ax⁴ + bx² + c có 3 điểm cực trị khi và chỉ khi")}
+${F(R`ab\ge 0\quad (a^2+b^2\ne 0)`, "Hàm trùng phương có đúng 1 điểm cực trị khi và chỉ khi")}
+${NOTE(R`Phân biệt: <b>điểm cực trị của hàm số</b> là $x_0$; <b>điểm cực trị của đồ thị</b> là điểm $M(x_0;f(x_0))$; <b>giá trị cực trị</b> là $f(x_0)$.`)}
+${CASIO(R`Kiểm tra nhanh $x_0$ có là cực trị: dùng <b>SHIFT ∫ (d/dx)</b> tính $f'(x_0-0{,}001)$ và $f'(x_0+0{,}001)$, xem có đổi dấu không.`)}
+` },
+    { id: "gtln-gtnn", title: "Giá trị lớn nhất – nhỏ nhất (GTLN – GTNN)", level: 2,
+      tags: "gtln gtnn gia tri lon nhat nho nhat max min tren doan toi uu",
+      html: R`
+<p><b>Trên đoạn $[a;b]$</b> (hàm liên tục):</p>
+<ol><li>Tìm các điểm $x_i\in(a;b)$ mà $f'(x_i)=0$ hoặc $f'$ không xác định.</li>
+<li>Tính $f(a)$, $f(b)$, $f(x_i)$.</li>
+<li>Số lớn nhất là $\max\limits_{[a;b]} f$, số nhỏ nhất là $\min\limits_{[a;b]} f$.</li></ol>
+<p><b>Trên khoảng</b>: lập bảng biến thiên rồi đọc kết quả (có thể không tồn tại GTLN hoặc GTNN).</p>
+${NOTE(R`Nhớ loại các nghiệm của $f'(x)=0$ <b>không thuộc</b> đoạn $[a;b]$ trước khi so sánh.`)}
+${CASIO(R`Dùng <b>MODE 8 (TABLE)</b>: nhập $f(X)$, Start $=a$, End $=b$, Step $=\dfrac{b-a}{29}$ (fx-580VN X cho tối đa 30 dòng). Quan sát giá trị lớn/nhỏ nhất rồi chọn đáp án gần nhất.`)}
+${EX(R`$f(x)=x^3-3x^2+2$ trên $[-1;3]$: $f'(x)=3x^2-6x=0\iff x=0$ hoặc $x=2$. $f(-1)=-2$, $f(0)=2$, $f(2)=-2$, $f(3)=2$. Vậy $\max=2$, $\min=-2$.`)}
+` },
+    { id: "tiem-can", title: "Đường tiệm cận (đứng, ngang, xiên)", level: 1,
+      tags: "tiem can dung ngang xien gioi han vo cuc duong tiem can",
+      html: R`
+${F(R`\lim_{x\to+\infty} f(x)=y_0\quad\vee\quad\lim_{x\to-\infty} f(x)=y_0\ \Rightarrow\ y=y_0`, "Tiệm cận ngang y = y₀ (chỉ cần một trong hai giới hạn)")}
+${F(R`\lim_{x\to x_0^+} f(x)=\pm\infty\quad\vee\quad \lim_{x\to x_0^-} f(x)=\pm\infty\ \Rightarrow\ x=x_0`, "Tiệm cận đứng x = x₀ (chỉ cần một giới hạn một phía ra vô cực)")}
+${F(R`a=\lim_{x\to\pm\infty}\frac{f(x)}{x}\ (a\ne0),\quad b=\lim_{x\to\pm\infty}\big[f(x)-ax\big]\ \Rightarrow\ y=ax+b`, "Tiệm cận xiên")}
+${TB(["Hàm số", "Tiệm cận đứng", "Tiệm cận ngang / xiên"], [
+  [R`$y=\dfrac{ax+b}{cx+d}$ ($c\ne0$, $ad-bc\ne0$)`, R`$x=-\dfrac dc$`, R`TCN $y=\dfrac ac$`],
+  [R`$y=\dfrac{ax^2+bx+c}{mx+n}$ (không rút gọn được)`, R`$x=-\dfrac nm$`, R`TCX: chia đa thức, $y=$ phần thương`],
+])}
+${EX(R`$y=\dfrac{x^2-x+1}{x-1}=x+\dfrac{1}{x-1}$ có TCĐ $x=1$, TCX $y=x$.`)}
+${NOTE(R`Với $x=x_0$ là nghiệm của mẫu, phải kiểm tra tử có triệt tiêu không. Ví dụ $y=\dfrac{x^2-1}{x-1}$ <b>không</b> có TCĐ $x=1$.`)}
+${CASIO(R`Tính giới hạn bằng <b>CALC</b>: thay $x=10^{9}$ (tiến tới $+\infty$) hoặc $x=x_0+10^{-9}$ để đoán giới hạn.`)}
+` },
+    { id: "khao-sat", title: "Khảo sát và nhận dạng đồ thị", level: 2,
+      tags: "khao sat ve do thi nhan dang do thi bac ba trung phuong phan thuc tam doi xung hinh dang",
+      html: R`
+<p><b>Sơ đồ khảo sát:</b> tập xác định → chiều biến thiên (đạo hàm, cực trị, giới hạn, tiệm cận) → bảng biến thiên → đồ thị (giao trục, điểm đặc biệt).</p>
+${TB(["Dạng đồ thị", "Nhìn vào đâu?"], [
+  [R`Bậc ba $y=ax^3+bx^2+cx+d$`, R`Nhánh cuối đi lên $\Rightarrow a>0$. Giao $Oy$ tại $(0;d)$. Tâm đối xứng là điểm uốn $x=-\dfrac{b}{3a}$.`],
+  [R`Trùng phương $y=ax^4+bx^2+c$`, R`Đối xứng qua $Oy$. Hai nhánh đi lên $\Rightarrow a>0$. Ba cực trị $\iff ab<0$.`],
+  [R`$y=\dfrac{ax+b}{cx+d}$`, R`Tâm đối xứng là giao hai tiệm cận $I\left(-\dfrac dc;\dfrac ac\right)$.`],
+  [R`$y=\dfrac{ax^2+bx+c}{mx+n}$`, R`Có TCĐ và TCX; tâm đối xứng là giao hai tiệm cận.`],
+])}
+${NOTE(R`Đọc dấu hệ số từ đồ thị: giao $Oy$ cho dấu hệ số tự do; vị trí các điểm cực trị (tổng, tích nghiệm của $y'$) cho dấu $b$, $c$.`)}
+` },
+    { id: "toi-uu", title: "Bài toán tối ưu thực tế (dùng đạo hàm)", level: 3,
+      tags: "toi uu thuc te chi phi nho nhat loi nhuan lon nhat dien tich lon nhat van toc gia toc chuyen dong",
+      html: R`
+<ol><li>Đặt ẩn $x$ (kèm đơn vị và điều kiện).</li><li>Biểu diễn đại lượng cần tối ưu thành hàm $f(x)$.</li><li>Tìm GTLN/GTNN của $f$ trên miền điều kiện.</li><li>Trả lời đúng câu hỏi (đôi khi hỏi $x$, đôi khi hỏi giá trị $f$).</li></ol>
+${F(R`v(t)=s'(t),\qquad a(t)=v'(t)=s''(t)`, "Chuyển động: vận tốc, gia tốc")}
+${F(R`L(x)=R(x)-C(x),\qquad \overline C(x)=\frac{C(x)}{x}`, "Kinh tế: lợi nhuận L = doanh thu R − chi phí C; chi phí trung bình C̄")}
+${EX(R`Hộp không nắp đáy vuông cạnh $x$, thể tích $32$: diện tích $S(x)=x^2+\dfrac{128}{x}$, $S'(x)=2x-\dfrac{128}{x^2}=0\iff x=4$. Diện tích nhỏ nhất là $48$.`)}
+` },
+  ],
+});
+
+/* ---------- 2. MŨ – LOGARIT ---------- */
+CHAPTERS.push({
+  id: "mu-logarit", emoji: "🔢", title: "Hàm số mũ và logarit", grade: "Lớp 11",
+  desc: "Lũy thừa, logarit, hàm mũ – log, phương trình và bất phương trình mũ, log.",
+  topics: [
+    { id: "luy-thua", title: "Lũy thừa và căn", level: 1,
+      tags: "luy thua can bac n so mu huu ti cong thuc luy thua",
+      html: R`
+${F(R`a^m\cdot a^n=a^{m+n},\quad \frac{a^m}{a^n}=a^{m-n},\quad (a^m)^n=a^{mn},\quad (ab)^n=a^nb^n`, "Quy tắc lũy thừa")}
+${F(R`a^{\frac mn}=\sqrt[n]{a^m}\ (a>0),\qquad a^{-n}=\frac1{a^n},\qquad a^0=1`, "Lũy thừa số mũ hữu tỉ")}
+${NOTE(R`Lũy thừa với số mũ không nguyên chỉ xét khi cơ số $a>0$.`)}
+` },
+    { id: "logarit", title: "Logarit và các công thức", level: 1,
+      tags: "logarit log ln cong thuc doi co so log tich log thuong",
+      html: R`
+${F(R`\log_a b=\alpha \iff a^\alpha=b\qquad (0<a\ne1,\ b>0)`, "Định nghĩa")}
+${F(R`\log_a(bc)=\log_a b+\log_a c,\qquad \log_a\frac bc=\log_a b-\log_a c,\qquad \log_a b^\alpha=\alpha\log_a b`, "Tích – thương – lũy thừa")}
+${F(R`\log_a b=\frac{\log_c b}{\log_c a},\qquad \log_a b=\frac1{\log_b a},\qquad \log_{a^\beta} b=\frac1\beta\log_a b`, "Đổi cơ số")}
+${F(R`a^{\log_a b}=b,\qquad \log_a a^\alpha=\alpha,\qquad \log_a 1=0`, "Công thức đặc biệt")}
+${CASIO(R`Kiểm tra đáp án biểu thức chứa tham số: gán $a=2,\ b=3$ (STO), tính biểu thức đề bài và từng đáp án, chọn đáp án cho cùng kết quả.`)}
+` },
+    { id: "ham-mu-log", title: "Hàm số mũ, hàm số logarit", level: 1,
+      tags: "ham so mu ham so logarit tap xac dinh dong bien nghich bien dao ham mu dao ham log",
+      html: R`
+${TB(["", R`$y=a^x$`, R`$y=\log_a x$`], [
+  ["Tập xác định", R`$\mathbb R$`, R`$(0;+\infty)$`],
+  ["Tập giá trị", R`$(0;+\infty)$`, R`$\mathbb R$`],
+  ["Đồng biến khi", R`$a>1$`, R`$a>1$`],
+  ["Nghịch biến khi", R`$0<a<1$`, R`$0<a<1$`],
+  ["Đạo hàm", R`$(a^x)'=a^x\ln a$`, R`$(\log_a x)'=\dfrac1{x\ln a}$`],
+])}
+${F(R`(e^u)'=u'e^u,\qquad (\ln u)'=\frac{u'}u,\qquad (a^u)'=u'a^u\ln a`, "Đạo hàm hàm hợp")}
+${NOTE(R`Tìm tập xác định của $y=\log_a u(x)$: cần $u(x)>0$ (và $0<a\ne1$).`)}
+` },
+    { id: "pt-mu-log", title: "Phương trình mũ và logarit", level: 2,
+      tags: "phuong trinh mu phuong trinh logarit dua ve cung co so dat an phu logarit hoa",
+      html: R`
+${F(R`a^{f(x)}=a^{g(x)}\iff f(x)=g(x);\qquad a^x=b\ (b>0)\iff x=\log_a b`, "Phương trình mũ cơ bản")}
+${F(R`\log_a f(x)=\log_a g(x)\iff \begin{cases} f(x)>0\\ f(x)=g(x)\end{cases};\qquad \log_a x=b\iff x=a^b`, "Phương trình logarit cơ bản (điều kiện có thể thay bằng g(x) > 0)")}
+<p><b>Phương pháp thường gặp:</b> đưa về cùng cơ số; đặt ẩn phụ $t=a^x>0$; logarit hóa hai vế.</p>
+${NOTE(R`Luôn đặt điều kiện cho phương trình logarit và đối chiếu nghiệm. Khi đặt $t=a^x$ phải có $t>0$.`)}
+${EX(R`$4^x-3\cdot2^x+2=0$. Đặt $t=2^x>0$: $t^2-3t+2=0\iff t=1$ hoặc $t=2$, suy ra $x=0$ hoặc $x=1$.`)}
+${CASIO(R`Dùng <b>SHIFT SOLVE</b> hoặc <b>CALC</b> thay từng đáp án vào $VT-VP$; đáp án nào cho $0$ là nghiệm.`)}
+` },
+    { id: "bpt-mu-log", title: "Bất phương trình mũ và logarit", level: 2,
+      tags: "bat phuong trinh mu bat phuong trinh logarit doi chieu co so lon hon 1 nho hon 1",
+      html: R`
+${F(R`a^{f(x)}>a^{g(x)}\iff f(x)>g(x)`, "Bất phương trình mũ, cơ số a > 1 (giữ chiều)")}
+${F(R`a^{f(x)}>a^{g(x)}\iff f(x)<g(x)`, "Bất phương trình mũ, cơ số 0 < a < 1 (đổi chiều)")}
+${F(R`\log_a f(x)>\log_a g(x)\iff f(x)>g(x)>0`, "Bất phương trình logarit, cơ số a > 1 (giữ chiều)")}
+${F(R`\log_a f(x)>\log_a g(x)\iff 0<f(x)<g(x)`, "Bất phương trình logarit, cơ số 0 < a < 1 (đổi chiều)")}
+${NOTE(R`Cơ số $0<a<1$ thì <b>đổi chiều</b> bất đẳng thức. Đây là lỗi mất điểm phổ biến nhất của chương.`)}
+` },
+    { id: "lai-kep", title: "Lãi kép, tăng trưởng (ứng dụng thực tế)", level: 3,
+      tags: "lai kep lai suat tang truong dan so phong xa thuc te gui tiet kiem",
+      html: R`
+${F(R`T_n=A(1+r)^n`, "Lãi kép: gửi A, lãi suất r mỗi kì, sau n kì")}
+${F(R`S=A e^{rt}`, "Tăng trưởng liên tục (dân số, vi khuẩn)")}
+${F(R`m(t)=m_0\left(\tfrac12\right)^{t/T}`, "Phân rã phóng xạ (chu kì bán rã T)")}
+${F(R`T_n=\frac{A}{r}\big[(1+r)^n-1\big](1+r)`, "Gửi đều A đầu mỗi kì, sau n kì")}
+${CASIO(R`Tìm $n$ nhỏ nhất để $A(1+r)^n\ge B$: tính $n\ge \log_{1+r}\dfrac BA$ rồi làm tròn lên.`)}
+` },
+  ],
+});
+
+/* ---------- 3. NGUYÊN HÀM – TÍCH PHÂN ---------- */
+CHAPTERS.push({
+  id: "tich-phan", emoji: "∫", title: "Nguyên hàm – Tích phân", grade: "Lớp 12",
+  desc: "Bảng nguyên hàm, tích phân, diện tích hình phẳng, thể tích vật thể, bài toán thực tế.",
+  topics: [
+    { id: "nguyen-ham", title: "Nguyên hàm và bảng nguyên hàm cơ bản", level: 1,
+      tags: "nguyen ham bang nguyen ham co ban tinh chat nguyen ham luy thua luong giac mu",
+      html: R`
+<p>$F(x)$ là một nguyên hàm của $f(x)$ trên $K$ nếu $F'(x)=f(x)$ với mọi $x\in K$. Khi đó $\displaystyle\int f(x)\,dx=F(x)+C$.</p>
+${TB(["Hàm số f(x)", "Nguyên hàm ∫f(x)dx"], [
+  [R`$x^\alpha\ (\alpha\ne-1)$`, R`$\dfrac{x^{\alpha+1}}{\alpha+1}+C$`],
+  [R`$\dfrac1x$`, R`$\ln|x|+C$`],
+  [R`$e^x$`, R`$e^x+C$`],
+  [R`$a^x$`, R`$\dfrac{a^x}{\ln a}+C$`],
+  [R`$\sin x$`, R`$-\cos x+C$`],
+  [R`$\cos x$`, R`$\sin x+C$`],
+  [R`$\dfrac1{\cos^2x}$`, R`$\tan x+C$`],
+  [R`$\dfrac1{\sin^2x}$`, R`$-\cot x+C$`],
+])}
+${F(R`\int k f(x)\,dx=k\int f(x)\,dx,\qquad \int [f(x)\pm g(x)]\,dx=\int f(x)\,dx\pm\int g(x)\,dx`, "Tính chất")}
+${NOTE(R`Đừng quên hằng số $C$. Với $\int \sin x\,dx$ kết quả có <b>dấu trừ</b>: $-\cos x+C$.`)}
+` },
+    { id: "tich-phan-dn", title: "Tích phân và tính chất", level: 1,
+      tags: "tich phan newton leibniz tinh chat tich phan can tren can duoi gia tri tuyet doi",
+      html: R`
+${F(R`\int_a^b f(x)\,dx=F(x)\Big|_a^b=F(b)-F(a)`, "Công thức Newton – Leibniz")}
+${F(R`\int_a^a f=0,\quad \int_a^b f=-\int_b^a f,\quad \int_a^b f=\int_a^c f+\int_c^b f`, "Tính chất")}
+${F(R`\int_a^b f'(x)\,dx=f(b)-f(a)`, "Tích phân của đạo hàm")}
+${NOTE(R`Tích phân hàm chứa $|f(x)|$: xét dấu $f(x)$ trên $[a;b]$ rồi tách tích phân tại nghiệm.`)}
+${CASIO(R`Phím <b>∫□□</b> tính trực tiếp tích phân xác định. Với hàm lượng giác nhớ chuyển máy sang <b>Radian</b> (SHIFT MODE 4 / SETUP).`)}
+` },
+    { id: "dien-tich", title: "Diện tích hình phẳng", level: 2,
+      tags: "dien tich hinh phang gioi han boi hai do thi ung dung tich phan",
+      html: R`
+${F(R`S=\int_a^b |f(x)|\,dx`, "Giới hạn bởi y = f(x), trục Ox, x = a, x = b")}
+${F(R`S=\int_a^b |f(x)-g(x)|\,dx`, "Giới hạn bởi y = f(x), y = g(x), x = a, x = b")}
+<p>Nếu đề không cho $a$, $b$: giải $f(x)=g(x)$ để tìm cận.</p>
+${EX(R`Diện tích giới hạn bởi $y=x^2$ và $y=x$: giao tại $x=0$, $x=1$. $S=\displaystyle\int_0^1 (x-x^2)\,dx=\frac16$.`)}
+` },
+    { id: "the-tich", title: "Thể tích vật thể, khối tròn xoay", level: 2,
+      tags: "the tich vat the khoi tron xoay quay quanh truc ox thiet dien",
+      html: R`
+${F(R`V=\int_a^b S(x)\,dx`, "Vật thể có diện tích thiết diện S(x)")}
+${F(R`V=\pi\int_a^b f^2(x)\,dx`, "Quay hình y = f(x), Ox, x = a, x = b quanh Ox")}
+${F(R`V=\pi\int_a^b \big|f^2(x)-g^2(x)\big|\,dx`, "Quay hình giới hạn bởi hai đồ thị (không cắt nhau trên (a;b), cùng phía Ox)")}
+${NOTE(R`Thể tích khối tròn xoay có thừa số $\pi$ và bình phương hàm số; diện tích thì không.`)}
+` },
+    { id: "tp-thuc-te", title: "Tích phân trong bài toán thực tế", level: 3,
+      tags: "quang duong van toc tich phan thuc te toc do thay doi luong nuoc chay",
+      html: R`
+${F(R`s=\int_{t_1}^{t_2} v(t)\,dt`, "Quãng đường từ vận tốc (vật không đổi chiều)")}
+${F(R`v(t)=v(t_0)+\int_{t_0}^{t} a(u)\,du`, "Vận tốc từ gia tốc")}
+${F(R`Q(b)-Q(a)=\int_a^b Q'(t)\,dt`, "Tổng thay đổi từ tốc độ thay đổi")}
+${EX(R`Ô tô đang chạy $20$ m/s thì phanh, $v(t)=20-5t$. Xe dừng khi $t=4$. Quãng đường $s=\displaystyle\int_0^4(20-5t)\,dt=40$ m.`)}
+` },
+    { id: "doi-bien-tung-phan", title: "Đổi biến và tích phân từng phần (đọc thêm)", level: 3,
+      tags: "tich phan tung phan doi bien so nguyen ham tung phan doc them",
+      html: R`
+${NOTE(R`Theo chương trình GDPT 2018, Toán 12 <b>không bắt buộc</b> hai phương pháp này. Phần này để tham khảo khi gặp trong tài liệu cũ.`)}
+${F(R`\int_a^b u\,dv=uv\Big|_a^b-\int_a^b v\,du`, "Tích phân từng phần")}
+${F(R`\int_a^b f\big(u(x)\big)u'(x)\,dx=\int_{u(a)}^{u(b)} f(t)\,dt`, "Đổi biến t = u(x)")}
+` },
+  ],
+});
+
+/* ---------- 4. OXYZ ---------- */
+CHAPTERS.push({
+  id: "oxyz", emoji: "🧭", title: "Vectơ và tọa độ Oxyz", grade: "Lớp 12",
+  desc: "Vectơ, tích vô hướng, tích có hướng, mặt phẳng, đường thẳng, mặt cầu, góc, khoảng cách.",
+  topics: [
+    { id: "vecto-toa-do", title: "Tọa độ vectơ và các phép toán", level: 1,
+      tags: "toa do vecto trung diem trong tam do dai vecto tich vo huong cung phuong vuong goc",
+      html: R`
+<p>Cho $\vec u=(x_1;y_1;z_1)$, $\vec v=(x_2;y_2;z_2)$, $A(x_A;y_A;z_A)$, $B(x_B;y_B;z_B)$.</p>
+${F(R`\overrightarrow{AB}=(x_B-x_A;\,y_B-y_A;\,z_B-z_A),\qquad AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}`, "Vectơ và độ dài đoạn thẳng")}
+${F(R`I\left(\frac{x_A+x_B}2;\frac{y_A+y_B}2;\frac{z_A+z_B}2\right),\qquad G\left(\frac{x_A+x_B+x_C}3;\frac{y_A+y_B+y_C}3;\frac{z_A+z_B+z_C}3\right)`, "Trung điểm, trọng tâm tam giác")}
+${F(R`\vec u\cdot\vec v=x_1x_2+y_1y_2+z_1z_2,\qquad \cos(\vec u,\vec v)=\frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}`, "Tích vô hướng và góc")}
+${F(R`\vec u\perp\vec v\iff x_1x_2+y_1y_2+z_1z_2=0`, "Hai vectơ vuông góc")}
+${NOTE(R`Hình chiếu của $M(a;b;c)$ lên $Ox$ là $(a;0;0)$, lên mặt phẳng $(Oxy)$ là $(a;b;0)$.`)}
+` },
+    { id: "tich-co-huong", title: "Tích có hướng và ứng dụng", level: 2,
+      tags: "tich co huong dien tich tam giac the tich tu dien dong phang",
+      html: R`
+${F(R`[\vec u,\vec v]=\left(\begin{vmatrix}y_1&z_1\\y_2&z_2\end{vmatrix};\begin{vmatrix}z_1&x_1\\z_2&x_2\end{vmatrix};\begin{vmatrix}x_1&y_1\\x_2&y_2\end{vmatrix}\right)`, "Tích có hướng (dạng định thức)")}
+${F(R`[\vec u,\vec v]=(y_1z_2-y_2z_1;\ z_1x_2-z_2x_1;\ x_1y_2-x_2y_1)`, "Tích có hướng (khai triển)")}
+${F(R`S_{ABC}=\frac12\left|[\overrightarrow{AB},\overrightarrow{AC}]\right|,\qquad V_{ABCD}=\frac16\left|[\overrightarrow{AB},\overrightarrow{AC}]\cdot\overrightarrow{AD}\right|`, "Diện tích tam giác, thể tích tứ diện")}
+${CASIO(R`<b>MENU 5 (Vector)</b>: nhập VctA, VctB; tích có hướng là <b>VctA × VctB</b>, tích vô hướng dùng <b>OPTN → Dot Product</b>.`)}
+` },
+    { id: "mat-phang", title: "Phương trình mặt phẳng", level: 1,
+      tags: "phuong trinh mat phang vecto phap tuyen doan chan khoang cach tu diem den mat phang song song",
+      html: R`
+${F(R`A(x-x_0)+B(y-y_0)+C(z-z_0)=0`, "Qua M(x₀;y₀;z₀), vectơ pháp tuyến n = (A;B;C)")}
+${F(R`\frac xa+\frac yb+\frac zc=1\quad(abc\ne0)`, "Phương trình đoạn chắn (cắt trục tại a, b, c)")}
+${F(R`d\big(M,(P)\big)=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}`, "Khoảng cách từ điểm đến mặt phẳng")}
+${F(R`d\big((P),(Q)\big)=\frac{|D_1-D_2|}{\sqrt{A^2+B^2+C^2}}`, "Hai mặt phẳng song song Ax+By+Cz+D₁=0, Ax+By+Cz+D₂=0")}
+<p>Mặt phẳng qua $3$ điểm $A,B,C$: vectơ pháp tuyến $\vec n=[\overrightarrow{AB},\overrightarrow{AC}]$.</p>
+` },
+    { id: "duong-thang", title: "Phương trình đường thẳng", level: 2,
+      tags: "phuong trinh duong thang tham so chinh tac vecto chi phuong cheo nhau cat nhau",
+      html: R`
+${F(R`\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ (t\in\mathbb R)`, "Tham số: qua M(x₀;y₀;z₀), vectơ chỉ phương u = (a;b;c)")}
+${F(R`\frac{x-x_0}a=\frac{y-y_0}b=\frac{z-z_0}c\quad(abc\ne0)`, "Chính tắc")}
+${F(R`d(M,\Delta)=\frac{\left|[\vec u,\overrightarrow{AM}]\right|}{|\vec u|}\quad(A\in\Delta)`, "Khoảng cách từ điểm đến đường thẳng")}
+<p><b>Vị trí tương đối</b> của $d_1$ (qua $M_1$, chỉ phương $\vec u_1$) và $d_2$ (qua $M_2$, chỉ phương $\vec u_2$):</p>
+<ul><li>Song song/trùng: $\vec u_1,\vec u_2$ cùng phương.</li>
+<li>Cắt nhau: không cùng phương và $[\vec u_1,\vec u_2]\cdot\overrightarrow{M_1M_2}=0$.</li>
+<li>Chéo nhau: $[\vec u_1,\vec u_2]\cdot\overrightarrow{M_1M_2}\ne0$.</li></ul>
+` },
+    { id: "goc-oxyz", title: "Góc trong không gian Oxyz", level: 2,
+      tags: "goc giua hai duong thang goc giua duong thang va mat phang goc giua hai mat phang",
+      html: R`
+${F(R`\cos(d_1,d_2)=\frac{|\vec u_1\cdot\vec u_2|}{|\vec u_1|\,|\vec u_2|}`, "Góc giữa hai đường thẳng")}
+${F(R`\sin\big(d,(P)\big)=\frac{|\vec u\cdot\vec n|}{|\vec u|\,|\vec n|}`, "Góc giữa đường thẳng và mặt phẳng (dùng SIN)")}
+${F(R`\cos\big((P),(Q)\big)=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\,|\vec n_2|}`, "Góc giữa hai mặt phẳng")}
+${NOTE(R`Góc giữa đường thẳng và mặt phẳng dùng <b>sin</b>, không phải cos. Có trị tuyệt đối vì góc luôn thuộc $[0^\circ;90^\circ]$.`)}
+` },
+    { id: "mat-cau", title: "Phương trình mặt cầu", level: 1,
+      tags: "mat cau tam ban kinh phuong trinh mat cau tiep xuc",
+      html: R`
+${F(R`(x-a)^2+(y-b)^2+(z-c)^2=R^2`, "Tâm I(a;b;c), bán kính R")}
+${F(R`x^2+y^2+z^2-2ax-2by-2cz+d=0,\quad R=\sqrt{a^2+b^2+c^2-d}\ \ (a^2+b^2+c^2-d>0)`, "Dạng khai triển")}
+<p>Mặt cầu tiếp xúc mặt phẳng $(P)$: $R=d\big(I,(P)\big)$.</p>
+${NOTE(R`Từ dạng khai triển, tâm là $I(a;b;c)$ với <b>đổi dấu</b> hệ số của $x,y,z$ rồi chia 2. Ví dụ $x^2+y^2+z^2-2x+4y-6z+5=0$ có $I(1;-2;3)$, $R=3$.`)}
+` },
+  ],
+});
+
+/* ---------- 5. HÌNH HỌC KHÔNG GIAN ---------- */
+CHAPTERS.push({
+  id: "hhkg", emoji: "🧊", title: "Hình học không gian", grade: "Lớp 11",
+  desc: "Quan hệ vuông góc, góc, khoảng cách, thể tích khối chóp, lăng trụ.",
+  topics: [
+    { id: "the-tich-khoi", title: "Thể tích khối chóp, lăng trụ", level: 1,
+      tags: "the tich khoi chop lang tru hinh hop lap phuong chop cut",
+      html: R`
+${F(R`V=\frac13 S\cdot h`, "Thể tích khối chóp (S: diện tích đáy, h: chiều cao)")}
+${F(R`V=S\cdot h`, "Thể tích khối lăng trụ (S: diện tích đáy, h: chiều cao)")}
+${F(R`V=\frac h3\left(S+S'+\sqrt{SS'}\right)`, "Khối chóp cụt đều (S, S': diện tích hai đáy)")}
+${F(R`S=\frac{a^2\sqrt3}4,\qquad h=\frac{a\sqrt3}2`, "Tam giác đều cạnh a: diện tích S, đường cao h")}
+${F(R`\frac{V_{S.A'B'C'}}{V_{S.ABC}}=\frac{SA'}{SA}\cdot\frac{SB'}{SB}\cdot\frac{SC'}{SC}`, "Tỉ số thể tích (chỉ cho khối chóp tam giác)")}
+` },
+    { id: "goc-khong-gian", title: "Góc trong không gian", level: 2,
+      tags: "goc giua duong thang va mat phang goc nhi dien goc giua hai mat phang hinh chieu",
+      html: R`
+<ul>
+<li><b>Góc giữa đường thẳng $a$ và mặt phẳng $(P)$:</b> là góc giữa $a$ và hình chiếu $a'$ của nó lên $(P)$.</li>
+<li><b>Góc nhị diện / góc giữa hai mặt phẳng:</b> lấy giao tuyến $\Delta$, dựng hai đường thẳng nằm trong hai mặt và cùng vuông góc $\Delta$ tại một điểm; góc giữa chúng là góc cần tìm.</li>
+</ul>
+${EX(R`Chóp $S.ABCD$ có $SA\perp(ABCD)$: góc giữa $SC$ và đáy là $\widehat{SCA}$, $\tan\widehat{SCA}=\dfrac{SA}{AC}$.`)}
+${CASIO(R`Thường có thể chọn hệ trục Oxyz đặt gốc tại chân đường cao, rồi dùng công thức góc trong Oxyz để tính nhanh.`)}
+` },
+    { id: "khoang-cach", title: "Khoảng cách", level: 3,
+      tags: "khoang cach tu diem den mat phang khoang cach hai duong thang cheo nhau doi dinh",
+      html: R`
+${F(R`\frac1{h^2}=\frac1{a^2}+\frac1{b^2}+\frac1{c^2}`, "Tứ diện vuông O.ABC (OA, OB, OC đôi một vuông góc): h = d(O,(ABC))")}
+${F(R`\frac{d\big(M,(P)\big)}{d\big(N,(P)\big)}=\frac{MI}{NI}\quad (MN\cap(P)=I)`, "Đổi điểm tính khoảng cách")}
+${F(R`d=\frac{3V}{S}`, "Khoảng cách từ đỉnh đến mặt đáy qua thể tích")}
+<p><b>Hai đường thẳng chéo nhau:</b> tìm mặt phẳng chứa đường này và song song đường kia, đưa về khoảng cách từ điểm đến mặt phẳng.</p>
+` },
+  ],
+});
+
+/* ---------- 6. XÁC SUẤT ---------- */
+CHAPTERS.push({
+  id: "xac-suat", emoji: "🎲", title: "Tổ hợp – Xác suất", grade: "Lớp 10–12",
+  desc: "Quy tắc đếm, hoán vị, chỉnh hợp, tổ hợp, xác suất cổ điển, có điều kiện, toàn phần, Bayes.",
+  topics: [
+    { id: "dem", title: "Hoán vị, chỉnh hợp, tổ hợp", level: 1,
+      tags: "hoan vi chinh hop to hop quy tac cong quy tac nhan dem",
+      html: R`
+${F(R`P_n=n!,\qquad A_n^k=\frac{n!}{(n-k)!},\qquad C_n^k=\frac{n!}{k!\,(n-k)!}`, "Công thức đếm")}
+${TB(["Dùng khi", "Công thức"], [
+  ["Sắp xếp toàn bộ n phần tử", R`$P_n=n!$`],
+  ["Chọn k phần tử <b>có thứ tự</b>", R`$A_n^k$`],
+  ["Chọn k phần tử <b>không thứ tự</b>", R`$C_n^k$`],
+])}
+${CASIO(R`$A_n^k$: <b>n SHIFT × k</b> (nPr); $C_n^k$: <b>n SHIFT ÷ k</b> (nCr); $n!$: <b>SHIFT x⁻¹</b>.`)}
+` },
+    { id: "xs-co-dien", title: "Xác suất cổ điển, biến cố", level: 1,
+      tags: "xac suat co dien bien co doi bien co hop giao doc lap quy tac cong quy tac nhan xac suat",
+      html: R`
+${F(R`P(A)=\frac{n(A)}{n(\Omega)},\qquad P(\overline A)=1-P(A)`, "Định nghĩa cổ điển, biến cố đối")}
+${F(R`P(A\cup B)=P(A)+P(B)-P(AB)`, "Quy tắc cộng")}
+${F(R`P(AB)=P(A)\cdot P(B)`, "Quy tắc nhân: A, B độc lập khi và chỉ khi")}
+${NOTE(R`Bài "có ít nhất một..." nên tính qua biến cố đối: $P=1-P(\overline A)$ với $\overline A$ là biến cố “không có cái nào”.`)}
+` },
+    { id: "xs-dieu-kien", title: "Xác suất có điều kiện", level: 2,
+      tags: "xac suat co dieu kien cong thuc nhan xac suat so do hinh cay",
+      html: R`
+${F(R`P(A\mid B)=\frac{P(AB)}{P(B)}\quad(P(B)>0)`, "Xác suất của A khi biết B đã xảy ra")}
+${F(R`P(AB)=P(B)\cdot P(A\mid B)`, "Công thức nhân xác suất")}
+<p><b>Sơ đồ hình cây</b> giúp lập bảng các nhánh: nhân dọc theo nhánh, cộng các nhánh cùng kết quả.</p>
+${EX(R`Hộp có 5 bi đỏ, 3 bi xanh, lấy lần lượt 2 bi không hoàn lại. Xác suất bi thứ hai đỏ khi biết bi thứ nhất đỏ: $P=\dfrac47$.`)}
+` },
+    { id: "toan-phan-bayes", title: "Công thức xác suất toàn phần và Bayes", level: 3,
+      tags: "xac suat toan phan bayes he day du bien co",
+      html: R`
+${F(R`P(A)=P(B)\,P(A\mid B)+P(\overline B)\,P(A\mid\overline B)`, "Xác suất toàn phần")}
+${F(R`P(B\mid A)=\frac{P(B)\,P(A\mid B)}{P(A)}`, "Công thức Bayes")}
+${EX(R`Một bệnh có tỉ lệ mắc 1%. Xét nghiệm dương tính đúng 95% với người bệnh và dương tính nhầm 5% với người khỏe. Người dương tính có xác suất bị bệnh là $\dfrac{0{,}01\cdot0{,}95}{0{,}01\cdot0{,}95+0{,}99\cdot0{,}05}\approx 0{,}161$.`)}
+` },
+  ],
+});
+
+/* ---------- 7. THỐNG KÊ ---------- */
+CHAPTERS.push({
+  id: "thong-ke", emoji: "📊", title: "Thống kê – Mẫu số liệu ghép nhóm", grade: "Lớp 11–12",
+  desc: "Số trung bình, mốt, trung vị, tứ phân vị, khoảng biến thiên, phương sai, độ lệch chuẩn.",
+  topics: [
+    { id: "trung-binh-mot", title: "Số trung bình, mốt, trung vị (ghép nhóm)", level: 1,
+      tags: "so trung binh mot trung vi mau ghep nhom gia tri dai dien",
+      html: R`
+<p>Mẫu ghép nhóm có các nhóm $[a_i;a_{i+1})$, tần số $n_i$, giá trị đại diện $x_i=\dfrac{a_i+a_{i+1}}2$, cỡ mẫu $n$.</p>
+${F(R`\overline x=\frac{n_1x_1+n_2x_2+\dots+n_kx_k}{n}`, "Số trung bình")}
+${F(R`M_o=a_m+\frac{n_m-n_{m-1}}{(n_m-n_{m-1})+(n_m-n_{m+1})}\cdot h`, "Mốt (nhóm m có tần số lớn nhất, độ dài nhóm h)")}
+${F(R`M_e=Q_2=a_m+\frac{\frac n2-C}{n_m}\cdot h`, "Trung vị (C: tổng tần số các nhóm trước nhóm m)")}
+` },
+    { id: "tu-phan-vi", title: "Tứ phân vị, khoảng biến thiên, khoảng tứ phân vị", level: 2,
+      tags: "tu phan vi q1 q3 khoang bien thien khoang tu phan vi do phan tan",
+      html: R`
+${F(R`Q_1=a_m+\frac{\frac n4-C}{n_m}\cdot h,\qquad Q_3=a_m+\frac{\frac{3n}4-C}{n_m}\cdot h`, "Tứ phân vị thứ nhất, thứ ba")}
+${F(R`R=a_{k+1}-a_1`, "Khoảng biến thiên (đầu mút phải nhóm cuối − đầu mút trái nhóm đầu)")}
+${F(R`\Delta_Q=Q_3-Q_1`, "Khoảng tứ phân vị")}
+${NOTE(R`Nhóm chứa $Q_1$ là nhóm đầu tiên có <b>tần số tích lũy</b> $\ge \dfrac n4$. Lập cột tần số tích lũy trước khi tính.`)}
+` },
+    { id: "phuong-sai", title: "Phương sai và độ lệch chuẩn", level: 2,
+      tags: "phuong sai do lech chuan muc do phan tan mau ghep nhom",
+      html: R`
+${F(R`s^2=\frac1n\sum_{i=1}^k n_i\,(x_i-\overline x)^2=\frac1n\sum_{i=1}^k n_i x_i^2-\overline x^{\,2}`, "Phương sai")}
+${F(R`s=\sqrt{s^2}`, "Độ lệch chuẩn")}
+${CASIO(R`<b>MENU 6 (Statistics) → 1-Variable</b>, bật cột tần số (SHIFT MENU → Statistics → Frequency On). Nhập giá trị đại diện $x_i$ và tần số $n_i$, rồi <b>OPTN → 1-Variable Calc</b> đọc $\overline x$ và $\sigma_x$ (độ lệch chuẩn theo công thức chia $n$).`)}
+${NOTE(R`Chương trình 2018 dùng phương sai chia cho $n$, tương ứng $\sigma_x$ trên máy, <b>không</b> phải $s_x$.`)}
+` },
+  ],
+});
+
+/* ---------- 8. LƯỢNG GIÁC ---------- */
+CHAPTERS.push({
+  id: "luong-giac", emoji: "📐", title: "Lượng giác", grade: "Lớp 11",
+  desc: "Công thức lượng giác, giá trị góc đặc biệt, phương trình lượng giác cơ bản.",
+  topics: [
+    { id: "cong-thuc-lg", title: "Công thức lượng giác cần nhớ", level: 1,
+      tags: "cong thuc luong giac sin cos tan cot cong thuc cong nhan doi ha bac bien doi tong thanh tich",
+      html: R`
+${F(R`\sin^2\alpha+\cos^2\alpha=1,\qquad 1+\tan^2\alpha=\frac1{\cos^2\alpha},\qquad 1+\cot^2\alpha=\frac1{\sin^2\alpha}`, "Hằng đẳng thức cơ bản")}
+${F(R`\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b,\qquad \cos(a\pm b)=\cos a\cos b\mp\sin a\sin b`, "Công thức cộng")}
+${F(R`\sin2a=2\sin a\cos a,\qquad \cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a`, "Công thức nhân đôi")}
+${F(R`\cos^2a=\frac{1+\cos2a}2,\qquad \sin^2a=\frac{1-\cos2a}2`, "Hạ bậc")}
+${F(R`\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2,\qquad \sin a+\sin b=2\sin\frac{a+b}2\cos\frac{a-b}2`, "Tổng thành tích")}
+${F(R`1^\circ=\frac{\pi}{180}\ \text{rad},\qquad l=R\alpha`, "Đổi độ – radian, độ dài cung")}
+${NOTE(R`Mẹo nhớ góc liên quan: <i>"cos đối, sin bù, phụ chéo, hơn kém π tan cot"</i>.`)}
+` },
+    { id: "pt-lg", title: "Phương trình lượng giác cơ bản", level: 2,
+      tags: "phuong trinh luong giac co ban sin x = m cos x = m tan cot nghiem",
+      html: R`
+${F(R`\sin x=\sin\alpha\iff\left[\begin{aligned}&x=\alpha+k2\pi\\&x=\pi-\alpha+k2\pi\end{aligned}\right.\quad(k\in\mathbb Z)`, "sin x = sin α")}
+${F(R`\cos x=\cos\alpha\iff x=\pm\alpha+k2\pi\quad(k\in\mathbb Z)`, "cos x = cos α")}
+${F(R`\tan x=\tan\alpha\iff x=\alpha+k\pi,\qquad \cot x=\cot\alpha\iff x=\alpha+k\pi`, "tan, cot")}
+${NOTE(R`$\sin x=m$ và $\cos x=m$ chỉ có nghiệm khi $|m|\le1$.`)}
+${CASIO(R`Đếm số nghiệm trên một đoạn: dùng <b>TABLE</b> với hàm $f(X)=VT-VP$, quan sát các lần đổi dấu.`)}
+` },
+  ],
+});
+
+/* ---------- 9. DÃY SỐ ---------- */
+CHAPTERS.push({
+  id: "cap-so", emoji: "🔗", title: "Cấp số cộng – Cấp số nhân", grade: "Lớp 11",
+  desc: "Số hạng tổng quát, tổng n số hạng đầu, ứng dụng thực tế.",
+  topics: [
+    { id: "csc", title: "Cấp số cộng", level: 1,
+      tags: "cap so cong cong sai so hang tong quat tong n so hang",
+      html: R`
+${F(R`u_n=u_1+(n-1)d`, "Số hạng tổng quát (công sai d)")}
+${F(R`S_n=\frac{n(u_1+u_n)}2=\frac{n\big[2u_1+(n-1)d\big]}2`, "Tổng n số hạng đầu")}
+${F(R`u_{k-1}+u_{k+1}=2u_k`, "Tính chất ba số hạng liên tiếp")}
+` },
+    { id: "csn", title: "Cấp số nhân", level: 1,
+      tags: "cap so nhan cong boi so hang tong quat tong n so hang cap so nhan lui vo han",
+      html: R`
+${F(R`u_n=u_1\cdot q^{\,n-1}`, "Số hạng tổng quát (công bội q)")}
+${F(R`S_n=u_1\cdot\frac{1-q^n}{1-q}\quad(q\ne1)`, "Tổng n số hạng đầu")}
+${F(R`S=\frac{u_1}{1-q}\quad(|q|<1)`, "Cấp số nhân lùi vô hạn")}
+${F(R`u_{k-1}\cdot u_{k+1}=u_k^2`, "Tính chất ba số hạng liên tiếp")}
+` },
+  ],
+});
+
+/* ---------- 10. GIỚI HẠN ---------- */
+CHAPTERS.push({
+  id: "gioi-han", emoji: "♾️", title: "Giới hạn – Hàm số liên tục", grade: "Lớp 11",
+  desc: "Giới hạn dãy số, giới hạn hàm số, dạng vô định, hàm số liên tục.",
+  topics: [
+    { id: "gioi-han-ham", title: "Giới hạn hàm số và dạng vô định", level: 2,
+      tags: "gioi han ham so vo dinh 0/0 vo cuc chia vo cuc nhan lien hop gioi han mot phia",
+      html: R`
+${F(R`\lim_{x\to\pm\infty}\frac{a_nx^n+\dots}{b_mx^m+\dots}=\begin{cases}0 & n<m\\ \dfrac{a_n}{b_m} & n=m\\ \pm\infty & n>m\end{cases}`, "Phân thức khi x → ±∞")}
+<ul><li>Dạng $\dfrac00$ (đa thức): phân tích nhân tử rồi rút gọn.</li>
+<li>Dạng $\dfrac00$ (chứa căn): nhân lượng liên hợp.</li>
+<li>Dạng $\dfrac\infty\infty$: chia tử và mẫu cho lũy thừa cao nhất của $x$.</li></ul>
+${F(R`\lim_{x\to0}\frac{\sin x}x=1`, "Giới hạn đặc biệt")}
+` },
+    { id: "lien-tuc", title: "Hàm số liên tục", level: 1,
+      tags: "ham so lien tuc tai mot diem tren khoang tren doan",
+      html: R`
+${F(R`\lim_{x\to x_0}f(x)=f(x_0)`, "Định nghĩa: f liên tục tại x₀ khi và chỉ khi")}
+<p>Nếu $f$ liên tục trên $[a;b]$ và $f(a)\cdot f(b)<0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm trong $(a;b)$.</p>
+` },
+  ],
+});
+
+/* ---------- 11. ĐẠO HÀM ---------- */
+CHAPTERS.push({
+  id: "dao-ham", emoji: "📉", title: "Đạo hàm", grade: "Lớp 11",
+  desc: "Bảng đạo hàm, quy tắc tính, đạo hàm hàm hợp, tiếp tuyến, đạo hàm cấp hai.",
+  topics: [
+    { id: "bang-dao-ham", title: "Bảng đạo hàm và quy tắc tính", level: 1,
+      tags: "bang dao ham quy tac tinh dao ham tich thuong ham hop",
+      html: R`
+${TB(["Hàm số", "Đạo hàm", "Hàm hợp u = u(x)"], [
+  [R`$x^n$`, R`$nx^{n-1}$`, R`$(u^n)'=nu^{n-1}u'$`],
+  [R`$\sqrt x$`, R`$\dfrac1{2\sqrt x}$`, R`$(\sqrt u)'=\dfrac{u'}{2\sqrt u}$`],
+  [R`$\sin x$`, R`$\cos x$`, R`$(\sin u)'=u'\cos u$`],
+  [R`$\cos x$`, R`$-\sin x$`, R`$(\cos u)'=-u'\sin u$`],
+  [R`$\tan x$`, R`$\dfrac1{\cos^2x}$`, R`$(\tan u)'=\dfrac{u'}{\cos^2u}$`],
+  [R`$e^x$`, R`$e^x$`, R`$(e^u)'=u'e^u$`],
+  [R`$\ln x$`, R`$\dfrac1x$`, R`$(\ln u)'=\dfrac{u'}u$`],
+])}
+${F(R`(uv)'=u'v+uv',\qquad \left(\frac uv\right)'=\frac{u'v-uv'}{v^2}`, "Đạo hàm tích, thương")}
+${CASIO(R`<b>SHIFT ∫ (d/dx)</b> tính đạo hàm tại một điểm, dùng để kiểm tra đáp án.`)}
+` },
+    { id: "tiep-tuyen", title: "Phương trình tiếp tuyến", level: 2,
+      tags: "tiep tuyen phuong trinh tiep tuyen he so goc y nghia hinh hoc dao ham",
+      html: R`
+${F(R`y=f'(x_0)(x-x_0)+f(x_0)`, "Tiếp tuyến tại M(x₀; f(x₀))")}
+<p>Hệ số góc của tiếp tuyến là $k=f'(x_0)$. Tiếp tuyến song song với $y=ax+b$ thì $f'(x_0)=a$; vuông góc thì $f'(x_0)\cdot a=-1$.</p>
+` },
+  ],
+});
+
+/* ---------- 12. TOÁN THỰC TẾ ---------- */
+CHAPTERS.push({
+  id: "thuc-te", emoji: "🌏", title: "Bài toán thực tế (phương pháp COD)", grade: "Tổng hợp",
+  desc: "Cách đọc đề, mô hình hóa và giải các bài toán gắn với thực tiễn.",
+  topics: [
+    { id: "cod", title: "Phương pháp COD: Clear – Organize – Decipher", level: 2,
+      tags: "toan thuc te phuong phap cod lam ro de sap xep du kien mo hinh hoa",
+      html: R`
+<ol>
+<li><b>Clear – Làm rõ đề:</b> gạch chân đại lượng cần tìm, đơn vị, điều kiện; đổi đơn vị cho thống nhất.</li>
+<li><b>Organize – Sắp xếp dữ kiện:</b> vẽ hình, lập bảng, đặt ẩn, chọn hệ trục tọa độ nếu cần.</li>
+<li><b>Decipher – Lập mô hình và giải:</b> chuyển thành hàm số, phương trình, tích phân, xác suất…; giải rồi đối chiếu với thực tế (số âm, làm tròn).</li>
+</ol>
+${TB(["Tình huống", "Mô hình thường dùng", "Xem"], [
+  ["Chi phí, lợi nhuận, diện tích tối ưu", "GTLN – GTNN bằng đạo hàm", `<a href="#/chuong/ham-so/toi-uu">Tối ưu</a>`],
+  ["Lãi suất, dân số, phóng xạ", "Hàm mũ, logarit", `<a href="#/chuong/mu-logarit/lai-kep">Lãi kép</a>`],
+  ["Quãng đường, lượng nước, thể tích bồn", "Tích phân", `<a href="#/chuong/tich-phan/tp-thuc-te">Tích phân thực tế</a>`],
+  ["Định vị, máy bay, camera, ánh sáng", "Tọa độ Oxyz", `<a href="#/chuong/oxyz/mat-phang">Oxyz</a>`],
+  ["Kiểm tra chất lượng, xét nghiệm", "Xác suất có điều kiện, Bayes", `<a href="#/chuong/xac-suat/toan-phan-bayes">Bayes</a>`],
+])}
+${NOTE(R`Phần trả lời ngắn thường yêu cầu <b>làm tròn</b> (đến hàng phần mười, phần trăm...). Đọc kĩ yêu cầu làm tròn và đơn vị trước khi tô.`)}
+` },
+  ],
+});
+
+/* ---------- 13. MẸO TÍNH NHANH & CASIO ---------- */
+CHAPTERS.push({
+  id: "meo-casio", emoji: "🧮", title: "Mẹo tính nhanh & bấm máy", grade: "Tổng hợp",
+  desc: "Thủ thuật máy tính cầm tay fx-580VN X và các công thức giải nhanh.",
+  topics: [
+    { id: "casio-co-ban", title: "Các chức năng máy tính hay dùng", level: 1,
+      tags: "casio may tinh bam may fx 580 table calc solve dao ham tich phan vector thong ke",
+      html: R`
+${TB(["Việc cần làm", "Chức năng", "Ghi chú"], [
+  ["Thử nghiệm phương trình", "CALC", "Thay từng đáp án, xem VT − VP = 0"],
+  ["Tìm một nghiệm", "SHIFT SOLVE", "Nhập giá trị đầu gần nghiệm dự đoán"],
+  ["Bảng giá trị, GTLN – GTNN, đếm nghiệm", "MENU 8 (Table)", "Chọn Start, End, Step phù hợp"],
+  ["Đạo hàm tại điểm", "SHIFT ∫ (d/dx)", "Kiểm tra cực trị, tiếp tuyến"],
+  ["Tích phân xác định", "∫□□", "Hàm lượng giác: chuyển sang Radian"],
+  ["Vectơ, tích có hướng", "MENU 5 (Vector)", "Oxyz"],
+  ["Thống kê, độ lệch chuẩn", "MENU 6 (Statistics)", "Bật Frequency"],
+])}
+${NOTE(R`Trước giờ thi: reset máy (<b>SHIFT 9 3 = AC</b>), kiểm tra đơn vị góc và chế độ hiển thị.`)}
+` },
+    { id: "nhanh-oxyz", title: "Công thức giải nhanh Oxyz", level: 3,
+      tags: "giai nhanh oxyz hinh chieu diem doi xung qua mat phang",
+      html: R`
+${F(R`H=M-t\,\vec n,\quad t=\frac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}`, "Hình chiếu của M(x₀;y₀;z₀) lên (P): Ax+By+Cz+D=0")}
+${F(R`M'=M-2t\,\vec n`, "Điểm đối xứng của M qua (P) (cùng t như trên)")}
+` },
+  ],
+});
+
+
+/* ================== NGÂN HÀNG CÂU LUYỆN NHANH ==================
+  type: "mc" (nhiều lựa chọn), "tf" (đúng/sai 4 ý), "sa" (trả lời ngắn, đáp số tối đa 4 kí tự như phiếu thi)
+  Mọi đáp án đã được kiểm tra lại bằng tính toán số (verify.js). Lời giải viết theo từng bước. */
+const S = (...steps) => `<ol class="steps">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+const QUIZ = {
+  "ham-so": [
+    { type: "mc", q: R`Hàm số $y=x^3-3x^2+1$ nghịch biến trên khoảng nào?`, opts: [R`$(0;2)$`, R`$(-\infty;0)$`, R`$(2;+\infty)$`, R`$(-1;1)$`], ans: 0,
+      sol: S(R`Tập xác định $D=\mathbb R$.`, R`$y'=3x^2-6x=3x(x-2)$; $y'=0\iff x=0$ hoặc $x=2$.`, R`Xét dấu: $y'<0$ khi $0<x<2$; $y'>0$ khi $x<0$ hoặc $x>2$.`, R`Vậy hàm số nghịch biến trên $(0;2)$. Chọn <b>A</b>.`) },
+    { type: "mc", q: R`Tiệm cận ngang của đồ thị $y=\dfrac{2x-1}{x+1}$ là`, opts: [R`$x=-1$`, R`$y=2$`, R`$y=-1$`, R`$y=\frac12$`], ans: 1,
+      sol: S(R`$\lim\limits_{x\to\pm\infty}\dfrac{2x-1}{x+1}=\lim\limits_{x\to\pm\infty}\dfrac{2-\frac1x}{1+\frac1x}=2$.`, R`Nên tiệm cận ngang là $y=2$. Chọn <b>B</b>.`, R`Lưu ý: $x=-1$ là tiệm cận <b>đứng</b>, không phải tiệm cận ngang.`) },
+    { type: "mc", q: R`Hàm số $y=x^4-2x^2+3$ có bao nhiêu điểm cực trị?`, opts: ["1", "2", "3", "0"], ans: 2,
+      sol: S(R`$y'=4x^3-4x=4x(x^2-1)$; $y'=0\iff x=0$ hoặc $x=\pm1$.`, R`$y'$ đổi dấu qua cả ba nghiệm đơn này.`, R`Vậy hàm số có $3$ điểm cực trị. Chọn <b>C</b>. (Mẹo: $a=1$, $b=-2$, $ab<0$ nên có 3 cực trị.)`) },
+    { type: "tf", q: R`Cho hàm số $f(x)=x^3-3x+2$.`, items: [
+      [R`$f'(x)=3x^2-3$.`, true],
+      [R`Hàm số đạt cực đại tại $x=1$.`, false],
+      [R`Giá trị cực đại của hàm số bằng $4$.`, true],
+      [R`Giá trị nhỏ nhất của $f$ trên $[0;2]$ bằng $0$.`, true]],
+      sol: S(R`a) <b>Đúng</b>: $f'(x)=3x^2-3$.`, R`b) <b>Sai</b>: $f'(x)=0\iff x=\pm1$. Qua $x=1$, $f'$ đổi dấu từ $-$ sang $+$ nên $x=1$ là điểm <b>cực tiểu</b>; điểm cực đại là $x=-1$.`, R`c) <b>Đúng</b>: giá trị cực đại là $f(-1)=-1+3+2=4$.`, R`d) <b>Đúng</b>: trên $[0;2]$ có $f(0)=2$, $f(1)=0$, $f(2)=4$. Giá trị nhỏ nhất là $0$.`) },
+    { type: "sa", q: R`Một vật chuyển động theo quy luật $s(t)=-t^3+6t^2$ ($s$ tính bằng mét, $t$ tính bằng giây). Trong 5 giây đầu, vận tốc lớn nhất của vật là bao nhiêu m/s?`, ans: 12,
+      sol: S(R`Vận tốc $v(t)=s'(t)=-3t^2+12t$ với $t\in[0;5]$.`, R`$v'(t)=-6t+12=0\iff t=2$.`, R`$v(0)=0$, $v(2)=-12+24=12$, $v(5)=-75+60=-15$.`, R`Vận tốc lớn nhất là $12$ m/s. Đáp số: <b>12</b>.`) },
+    { type: "sa", q: R`Tìm giá trị nhỏ nhất của $f(x)=x+\dfrac4x$ trên đoạn $[1;4]$.`, ans: 4,
+      sol: S(R`$f'(x)=1-\dfrac4{x^2}=\dfrac{x^2-4}{x^2}$; $f'(x)=0\iff x=2$ (nhận, vì $2\in[1;4]$) hoặc $x=-2$ (loại).`, R`$f(1)=5$, $f(2)=4$, $f(4)=5$.`, R`Giá trị nhỏ nhất là $4$. Đáp số: <b>4</b>.`) },
+  ],
+  "mu-logarit": [
+    { type: "mc", q: R`Giá trị của $\log_2 8+\log_3\dfrac19$ bằng`, opts: ["1", "5", "−1", "6"], ans: 0,
+      sol: S(R`$\log_2 8=\log_2 2^3=3$.`, R`$\log_3\dfrac19=\log_3 3^{-2}=-2$.`, R`Tổng: $3+(-2)=1$. Chọn <b>A</b>.`) },
+    { type: "mc", q: R`Tập nghiệm của bất phương trình $2^{x-1}>4$ là`, opts: [R`$(1;+\infty)$`, R`$(-\infty;3)$`, R`$(3;+\infty)$`, R`$(2;+\infty)$`], ans: 2,
+      sol: S(R`Viết $4=2^2$: bất phương trình thành $2^{x-1}>2^2$.`, R`Cơ số $2>1$ nên giữ nguyên chiều: $x-1>2\iff x>3$.`, R`Tập nghiệm $(3;+\infty)$. Chọn <b>C</b>.`) },
+    { type: "mc", q: R`Tập xác định của hàm số $y=\log_3(x-2)$ là`, opts: [R`$[2;+\infty)$`, R`$(2;+\infty)$`, R`$\mathbb R$`, R`$(0;+\infty)$`], ans: 1,
+      sol: S(R`Biểu thức dưới dấu logarit phải dương: $x-2>0\iff x>2$.`, R`Tập xác định $D=(2;+\infty)$. Chọn <b>B</b>. (Không lấy $x=2$ vì $\log_3 0$ không xác định.)`) },
+    { type: "tf", q: R`Cho phương trình $\log_2(x+1)=3$.`, items: [
+      [R`Điều kiện xác định là $x>-1$.`, true],
+      [R`Phương trình có nghiệm $x=7$.`, true],
+      [R`Phương trình có hai nghiệm phân biệt.`, false],
+      [R`Nghiệm của phương trình chia hết cho $3$.`, false]],
+      sol: S(R`a) <b>Đúng</b>: cần $x+1>0\iff x>-1$.`, R`b) <b>Đúng</b>: $\log_2(x+1)=3\iff x+1=2^3=8\iff x=7$ (thỏa điều kiện).`, R`c) <b>Sai</b>: phương trình chỉ có một nghiệm $x=7$.`, R`d) <b>Sai</b>: $7$ không chia hết cho $3$.`) },
+    { type: "sa", q: R`Bác An gửi $100$ triệu đồng vào ngân hàng theo hình thức lãi kép, lãi suất $6\%$/năm. Sau $5$ năm bác có bao nhiêu triệu đồng (cả gốc và lãi)? (làm tròn đến hàng đơn vị)`, ans: 134,
+      sol: S(R`Công thức lãi kép: $T=A(1+r)^n$ với $A=100$, $r=0{,}06$, $n=5$.`, R`$T=100\cdot1{,}06^5\approx133{,}82$ (triệu đồng).`, R`Làm tròn đến hàng đơn vị: <b>134</b>.`) },
+    { type: "sa", q: R`Bất phương trình $\log_{\frac12}(x-1)\ge-2$ có bao nhiêu nghiệm nguyên?`, ans: 4,
+      sol: S(R`Điều kiện: $x-1>0\iff x>1$.`, R`$-2=\log_{\frac12}\left(\tfrac12\right)^{-2}=\log_{\frac12}4$.`, R`Cơ số $\frac12<1$ nên <b>đổi chiều</b>: $x-1\le4\iff x\le5$.`, R`Kết hợp điều kiện: $1<x\le5$. Các số nguyên: $2,3,4,5$. Đáp số: <b>4</b>.`) },
+  ],
+  "tich-phan": [
+    { type: "mc", q: R`$\displaystyle\int(3x^2+2x)\,dx$ bằng`, opts: [R`$6x+2+C$`, R`$x^3+2x^2+C$`, R`$x^3+x^2+C$`, R`$3x^3+x^2+C$`], ans: 2,
+      sol: S(R`$\displaystyle\int3x^2\,dx=3\cdot\frac{x^3}3=x^3$.`, R`$\displaystyle\int2x\,dx=2\cdot\frac{x^2}2=x^2$.`, R`Vậy kết quả là $x^3+x^2+C$. Chọn <b>C</b>. (Đáp án A là đạo hàm, không phải nguyên hàm.)`) },
+    { type: "mc", q: R`$\displaystyle\int_0^1 e^x\,dx$ bằng`, opts: [R`$e$`, R`$e-1$`, R`$e+1$`, R`$1$`], ans: 1,
+      sol: S(R`Một nguyên hàm của $e^x$ là $e^x$.`, R`$\displaystyle\int_0^1 e^x\,dx=e^1-e^0=e-1$. Chọn <b>B</b>.`) },
+    { type: "mc", q: R`Biết $\displaystyle\int_1^3 f(x)\,dx=5$ và $\displaystyle\int_1^3 g(x)\,dx=2$. Tính $\displaystyle\int_1^3\big[2f(x)-3g(x)\big]dx$.`, opts: ["7", "16", "−4", "4"], ans: 3,
+      sol: S(R`Tính chất tuyến tính: $\displaystyle\int_1^3\big[2f-3g\big]=2\int_1^3 f-3\int_1^3 g$.`, R`$=2\cdot5-3\cdot2=10-6=4$. Chọn <b>D</b>.`) },
+    { type: "tf", q: R`Cho hình phẳng $(H)$ giới hạn bởi $y=x^2$, $y=0$, $x=0$, $x=2$.`, items: [
+      [R`Diện tích $(H)$ là $S=\displaystyle\int_0^2x^2\,dx$.`, true],
+      [R`$S=\dfrac83$.`, true],
+      [R`Thể tích khối tròn xoay khi quay $(H)$ quanh $Ox$ là $V=\pi\displaystyle\int_0^2x^4\,dx$.`, true],
+      [R`$V=\dfrac{32\pi}3$.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $x^2\ge0$ trên $[0;2]$ nên $S=\displaystyle\int_0^2|x^2|\,dx=\int_0^2x^2\,dx$.`, R`b) <b>Đúng</b>: $S=\dfrac{x^3}3\Big|_0^2=\dfrac83$.`, R`c) <b>Đúng</b>: $V=\pi\displaystyle\int_0^2(x^2)^2\,dx=\pi\int_0^2x^4\,dx$.`, R`d) <b>Sai</b>: $V=\pi\cdot\dfrac{x^5}5\Big|_0^2=\dfrac{32\pi}5$.`) },
+    { type: "sa", q: R`Một ô tô đang chạy thì người lái đạp phanh, từ đó ô tô chuyển động chậm dần đều với vận tốc $v(t)=10-2t$ (m/s). Từ lúc đạp phanh đến khi dừng hẳn, ô tô đi được bao nhiêu mét?`, ans: 25,
+      sol: S(R`Ô tô dừng khi $v(t)=0\iff 10-2t=0\iff t=5$ (giây).`, R`Quãng đường: $s=\displaystyle\int_0^5(10-2t)\,dt=\big(10t-t^2\big)\Big|_0^5=50-25=25$.`, R`Đáp số: <b>25</b> mét.`) },
+    { type: "sa", q: R`Tính diện tích hình phẳng giới hạn bởi hai đường $y=x^2$ và $y=2x$ (làm tròn đến hàng phần trăm).`, ans: 1.33,
+      sol: S(R`Hoành độ giao điểm: $x^2=2x\iff x=0$ hoặc $x=2$.`, R`Trên $[0;2]$ có $2x\ge x^2$, nên $S=\displaystyle\int_0^2(2x-x^2)\,dx=\Big(x^2-\frac{x^3}3\Big)\Big|_0^2=4-\frac83=\frac43$.`, R`$\dfrac43\approx1{,}333\ldots$ Làm tròn: <b>1,33</b>.`) },
+  ],
+  "oxyz": [
+    { type: "mc", q: R`Trong không gian $Oxyz$, cho $A(1;2;3)$, $B(3;0;-1)$. Trung điểm của đoạn $AB$ là`, opts: [R`$(4;2;2)$`, R`$(2;1;1)$`, R`$(1;-1;-2)$`, R`$(2;-2;-4)$`], ans: 1,
+      sol: S(R`$I\left(\dfrac{1+3}2;\dfrac{2+0}2;\dfrac{3+(-1)}2\right)=(2;1;1)$. Chọn <b>B</b>.`, R`Đáp án A là tổng tọa độ (quên chia 2); đáp án D là tọa độ $\overrightarrow{AB}$.`) },
+    { type: "mc", q: R`Mặt cầu $(S):x^2+y^2+z^2-2x+4y-6z+5=0$ có bán kính bằng`, opts: ["3", "9", R`$\sqrt5$`, R`$\sqrt{19}$`], ans: 0,
+      sol: S(R`Đưa về dạng $x^2+y^2+z^2-2ax-2by-2cz+d=0$: $a=1$, $b=-2$, $c=3$, $d=5$.`, R`Tâm $I(1;-2;3)$, $R=\sqrt{a^2+b^2+c^2-d}=\sqrt{1+4+9-5}=\sqrt9=3$. Chọn <b>A</b>.`) },
+    { type: "mc", q: R`Khoảng cách từ điểm $M(1;2;-1)$ đến mặt phẳng $(P):2x-y+2z+6=0$ là`, opts: [R`$2$`, R`$\frac43$`, R`$\frac83$`, R`$4$`], ans: 1,
+      sol: S(R`$d\big(M,(P)\big)=\dfrac{|2\cdot1-1\cdot2+2\cdot(-1)+6|}{\sqrt{2^2+(-1)^2+2^2}}$.`, R`$=\dfrac{|2-2-2+6|}{\sqrt9}=\dfrac43$. Chọn <b>B</b>.`) },
+    { type: "tf", q: R`Cho hai vectơ $\vec u=(1;2;-2)$ và $\vec v=(2;-1;0)$.`, items: [
+      [R`$\vec u\cdot\vec v=0$.`, true],
+      [R`$|\vec u|=3$.`, true],
+      [R`$[\vec u,\vec v]=(-2;-4;-5)$.`, true],
+      [R`Góc giữa $\vec u$ và $\vec v$ bằng $60^\circ$.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $\vec u\cdot\vec v=1\cdot2+2\cdot(-1)+(-2)\cdot0=0$.`, R`b) <b>Đúng</b>: $|\vec u|=\sqrt{1^2+2^2+(-2)^2}=\sqrt9=3$.`, R`c) <b>Đúng</b>: $[\vec u,\vec v]=\big(2\cdot0-(-2)(-1);\ (-2)\cdot2-1\cdot0;\ 1\cdot(-1)-2\cdot2\big)=(-2;-4;-5)$.`, R`d) <b>Sai</b>: vì $\vec u\cdot\vec v=0$ nên $\vec u\perp\vec v$, góc bằng $90^\circ$.`) },
+    { type: "sa", q: R`Tính góc (đơn vị độ) giữa đường thẳng $d$ có vectơ chỉ phương $\vec u=(1;0;1)$ và mặt phẳng $(Oxy)$.`, ans: 45,
+      sol: S(R`Mặt phẳng $(Oxy)$ có vectơ pháp tuyến $\vec n=(0;0;1)$.`, R`$\sin\varphi=\dfrac{|\vec u\cdot\vec n|}{|\vec u|\cdot|\vec n|}=\dfrac{|0+0+1|}{\sqrt2\cdot1}=\dfrac1{\sqrt2}$.`, R`$\varphi=45^\circ$. Đáp số: <b>45</b>.`) },
+    { type: "sa", q: R`Tính thể tích khối tứ diện $OABC$ với $O$ là gốc tọa độ, $A(2;0;0)$, $B(0;3;0)$, $C(0;0;6)$.`, ans: 6,
+      sol: S(R`$A$, $B$, $C$ nằm trên ba trục nên $OA$, $OB$, $OC$ đôi một vuông góc, với $OA=2$, $OB=3$, $OC=6$.`, R`$V=\dfrac13\cdot S_{OAB}\cdot OC=\dfrac13\cdot\dfrac{2\cdot3}2\cdot6=6$.`, R`Đáp số: <b>6</b>.`) },
+  ],
+  "hhkg": [
+    { type: "mc", q: R`Khối chóp có diện tích đáy bằng $6$ và chiều cao bằng $5$ có thể tích là`, opts: ["30", "15", "10", "11"], ans: 2,
+      sol: S(R`$V=\dfrac13 S\cdot h=\dfrac13\cdot6\cdot5=10$. Chọn <b>C</b>.`, R`Đáp án A là thể tích lăng trụ (quên $\frac13$).`) },
+    { type: "mc", q: R`Khối lăng trụ đứng có đáy là tam giác đều cạnh $2$, chiều cao $3$ có thể tích là`, opts: [R`$\sqrt3$`, R`$3\sqrt3$`, R`$6\sqrt3$`, R`$2\sqrt3$`], ans: 1,
+      sol: S(R`Diện tích đáy: $S=\dfrac{2^2\sqrt3}4=\sqrt3$.`, R`$V=S\cdot h=\sqrt3\cdot3=3\sqrt3$. Chọn <b>B</b>.`) },
+    { type: "tf", q: R`Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\perp(ABCD)$ và $SA=a\sqrt2$.`, items: [
+      [R`$SA\perp BD$.`, true],
+      [R`Góc giữa $SC$ và mặt phẳng đáy là $\widehat{SCA}$.`, true],
+      [R`Góc giữa $SC$ và mặt phẳng đáy bằng $45^\circ$.`, true],
+      [R`Thể tích khối chóp bằng $\dfrac{a^3\sqrt2}{2}$.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $SA\perp(ABCD)$ mà $BD\subset(ABCD)$ nên $SA\perp BD$.`, R`b) <b>Đúng</b>: hình chiếu của $SC$ lên đáy là $AC$, nên góc cần tìm là $\widehat{SCA}$.`, R`c) <b>Đúng</b>: $AC=a\sqrt2$ (đường chéo hình vuông), $\tan\widehat{SCA}=\dfrac{SA}{AC}=1$ nên $\widehat{SCA}=45^\circ$.`, R`d) <b>Sai</b>: $V=\dfrac13\cdot a^2\cdot a\sqrt2=\dfrac{a^3\sqrt2}3$.`) },
+    { type: "sa", q: R`Tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc và $OA=OB=OC=3$. Tính khoảng cách từ $O$ đến mặt phẳng $(ABC)$ (làm tròn đến hàng phần trăm).`, ans: 1.73,
+      sol: S(R`Với tứ diện vuông tại $O$: $\dfrac1{h^2}=\dfrac1{OA^2}+\dfrac1{OB^2}+\dfrac1{OC^2}=\dfrac19+\dfrac19+\dfrac19=\dfrac13$.`, R`$h^2=3\Rightarrow h=\sqrt3\approx1{,}732$.`, R`Làm tròn: <b>1,73</b>.`) },
+  ],
+  "xac-suat": [
+    { type: "mc", q: R`Có bao nhiêu cách chọn $3$ học sinh từ một nhóm $10$ học sinh để đi trực nhật?`, opts: ["720", "120", "30", "1000"], ans: 1,
+      sol: S(R`Ba bạn được chọn không phân biệt thứ tự (cùng làm trực nhật) nên dùng tổ hợp.`, R`$C_{10}^3=\dfrac{10!}{3!\,7!}=\dfrac{10\cdot9\cdot8}{6}=120$. Chọn <b>B</b>.`, R`Đáp án A ($A_{10}^3=720$) là khi có phân biệt thứ tự.`) },
+    { type: "mc", q: R`Gieo hai con xúc xắc cân đối, đồng chất. Xác suất để tổng số chấm bằng $7$ là`, opts: [R`$\frac16$`, R`$\frac1{12}$`, R`$\frac7{36}$`, R`$\frac5{36}$`], ans: 0,
+      sol: S(R`$n(\Omega)=6\cdot6=36$.`, R`Các kết quả có tổng $7$: $(1;6),(2;5),(3;4),(4;3),(5;2),(6;1)$, nên $n(A)=6$.`, R`$P(A)=\dfrac6{36}=\dfrac16$. Chọn <b>A</b>.`) },
+    { type: "tf", q: R`Cho hai biến cố độc lập $A$, $B$ với $P(A)=0{,}4$ và $P(B)=0{,}5$.`, items: [
+      [R`$P(AB)=0{,}2$.`, true],
+      [R`$P(A\cup B)=0{,}9$.`, false],
+      [R`$P(A\mid B)=0{,}4$.`, true],
+      [R`$P(\overline A)=0{,}6$.`, true]],
+      sol: S(R`a) <b>Đúng</b>: $A$, $B$ độc lập nên $P(AB)=P(A)\cdot P(B)=0{,}4\cdot0{,}5=0{,}2$.`, R`b) <b>Sai</b>: $P(A\cup B)=P(A)+P(B)-P(AB)=0{,}4+0{,}5-0{,}2=0{,}7$.`, R`c) <b>Đúng</b>: $P(A\mid B)=\dfrac{P(AB)}{P(B)}=\dfrac{0{,}2}{0{,}5}=0{,}4$.`, R`d) <b>Đúng</b>: $P(\overline A)=1-0{,}4=0{,}6$.`) },
+    { type: "sa", q: R`Một nhà máy có hai máy: máy I làm ra $60\%$ số sản phẩm, tỉ lệ lỗi $2\%$; máy II làm ra $40\%$ số sản phẩm, tỉ lệ lỗi $5\%$. Lấy ngẫu nhiên một sản phẩm. Xác suất sản phẩm đó bị lỗi bằng bao nhiêu phần trăm?`, ans: 3.2,
+      sol: S(R`Gọi $B$: "sản phẩm do máy I làm", $A$: "sản phẩm bị lỗi". $P(B)=0{,}6$, $P(\overline B)=0{,}4$, $P(A\mid B)=0{,}02$, $P(A\mid\overline B)=0{,}05$.`, R`Công thức xác suất toàn phần: $P(A)=0{,}6\cdot0{,}02+0{,}4\cdot0{,}05=0{,}012+0{,}02=0{,}032$.`, R`$0{,}032=3{,}2\%$. Đáp số: <b>3,2</b>.`) },
+    { type: "sa", q: R`(Tiếp câu trên) Biết sản phẩm lấy ra bị lỗi. Xác suất sản phẩm đó do máy II làm ra bằng bao nhiêu phần trăm? (làm tròn đến hàng phần mười)`, ans: 62.5,
+      sol: S(R`Công thức Bayes: $P(\overline B\mid A)=\dfrac{P(\overline B)\cdot P(A\mid\overline B)}{P(A)}$.`, R`$=\dfrac{0{,}4\cdot0{,}05}{0{,}032}=\dfrac{0{,}02}{0{,}032}=0{,}625=62{,}5\%$.`, R`Đáp số: <b>62,5</b>.`) },
+  ],
+  "thong-ke": [
+    { type: "mc", q: R`Thời gian tự học mỗi ngày (phút) của 50 học sinh: $[0;10)$: 5 em; $[10;20)$: 10 em; $[20;30)$: 15 em; $[30;40)$: 10 em; $[40;50)$: 10 em. Khoảng biến thiên của mẫu số liệu ghép nhóm là`, opts: ["40", "45", "50", "10"], ans: 2,
+      sol: S(R`Khoảng biến thiên = đầu mút phải của nhóm cuối − đầu mút trái của nhóm đầu.`, R`$R=50-0=50$. Chọn <b>C</b>.`) },
+    { type: "mc", q: R`Với mẫu số liệu ở câu trên, số trung bình là`, opts: ["25", "27", "26", "28"], ans: 1,
+      sol: S(R`Giá trị đại diện các nhóm: $5;\ 15;\ 25;\ 35;\ 45$.`, R`$\overline x=\dfrac{5\cdot5+10\cdot15+15\cdot25+10\cdot35+10\cdot45}{50}=\dfrac{25+150+375+350+450}{50}=\dfrac{1350}{50}=27$.`, R`Chọn <b>B</b>.`) },
+    { type: "tf", q: R`Vẫn mẫu số liệu trên (tần số lần lượt $5;10;15;10;10$).`, items: [
+      [R`Cỡ mẫu $n=50$.`, true],
+      [R`Nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[10;20)$.`, true],
+      [R`$Q_1=17{,}5$.`, true],
+      [R`Khoảng tứ phân vị bằng $25$.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $n=5+10+15+10+10=50$.`, R`b) <b>Đúng</b>: tần số tích lũy $5;15;30;40;50$. $\dfrac n4=12{,}5$, nhóm đầu tiên có tần số tích lũy $\ge12{,}5$ là $[10;20)$.`, R`c) <b>Đúng</b>: $Q_1=10+\dfrac{12{,}5-5}{10}\cdot10=17{,}5$.`, R`d) <b>Sai</b>: $\dfrac{3n}4=37{,}5$ thuộc nhóm $[30;40)$ (tích lũy trước đó là $30$): $Q_3=30+\dfrac{37{,}5-30}{10}\cdot10=37{,}5$. $\Delta_Q=37{,}5-17{,}5=20$.`) },
+    { type: "sa", q: R`Tìm mốt của mẫu số liệu trên.`, ans: 25,
+      sol: S(R`Nhóm có tần số lớn nhất là $[20;30)$ với $n_m=15$; nhóm trước có $n_{m-1}=10$, nhóm sau có $n_{m+1}=10$; độ dài nhóm $h=10$.`, R`$M_o=20+\dfrac{15-10}{(15-10)+(15-10)}\cdot10=20+5=25$.`, R`Đáp số: <b>25</b>.`) },
+    { type: "sa", q: R`Tính độ lệch chuẩn của mẫu số liệu trên (làm tròn đến hàng phần mười).`, ans: 12.5,
+      sol: S(R`$\displaystyle\sum n_ix_i^2=5\cdot25+10\cdot225+15\cdot625+10\cdot1225+10\cdot2025=44250$.`, R`$s^2=\dfrac{44250}{50}-27^2=885-729=156$.`, R`$s=\sqrt{156}\approx12{,}49$. Làm tròn đến hàng phần mười: <b>12,5</b>.`) },
+  ],
+  "luong-giac": [
+    { type: "mc", q: R`Nghiệm của phương trình $\cos x=\dfrac12$ là`, opts: [R`$x=\pm\frac\pi6+k2\pi$`, R`$x=\pm\frac\pi3+k2\pi$`, R`$x=\frac\pi3+k\pi$`, R`$x=\pm\frac\pi3+k\pi$`], ans: 1,
+      sol: S(R`$\dfrac12=\cos\dfrac\pi3$, nên $\cos x=\cos\dfrac\pi3$.`, R`$\iff x=\pm\dfrac\pi3+k2\pi\ (k\in\mathbb Z)$. Chọn <b>B</b>.`) },
+    { type: "mc", q: R`Cho $\sin a=\dfrac35$ với $a\in\left(0;\dfrac\pi2\right)$. Giá trị của $\sin2a$ là`, opts: [R`$\frac{12}{25}$`, R`$\frac7{25}$`, R`$\frac{24}{25}$`, R`$\frac65$`], ans: 2,
+      sol: S(R`$\cos^2a=1-\sin^2a=1-\dfrac9{25}=\dfrac{16}{25}$; vì $a$ thuộc góc phần tư thứ nhất nên $\cos a=\dfrac45$.`, R`$\sin2a=2\sin a\cos a=2\cdot\dfrac35\cdot\dfrac45=\dfrac{24}{25}$. Chọn <b>C</b>.`) },
+    { type: "tf", q: R`Cho phương trình $2\sin x-1=0$.`, items: [
+      [R`Phương trình tương đương với $\sin x=\dfrac12$.`, true],
+      [R`$x=\dfrac\pi6+k2\pi$ là một họ nghiệm của phương trình.`, true],
+      [R`$x=\dfrac{5\pi}6+k2\pi$ là một họ nghiệm của phương trình.`, true],
+      [R`Trên đoạn $[0;2\pi]$ phương trình có $4$ nghiệm.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $2\sin x-1=0\iff\sin x=\dfrac12$.`, R`b), c) <b>Đúng</b>: $\sin x=\sin\dfrac\pi6\iff x=\dfrac\pi6+k2\pi$ hoặc $x=\pi-\dfrac\pi6+k2\pi=\dfrac{5\pi}6+k2\pi$.`, R`d) <b>Sai</b>: trên $[0;2\pi]$ chỉ có $x=\dfrac\pi6$ và $x=\dfrac{5\pi}6$, tức $2$ nghiệm.`) },
+    { type: "sa", q: R`Phương trình $\cos2x=0$ có bao nhiêu nghiệm thuộc đoạn $[0;\pi]$?`, ans: 2,
+      sol: S(R`$\cos2x=0\iff2x=\dfrac\pi2+k\pi\iff x=\dfrac\pi4+\dfrac{k\pi}2$.`, R`$0\le\dfrac\pi4+\dfrac{k\pi}2\le\pi\iff-\dfrac12\le k\le\dfrac32$, nên $k\in\{0;1\}$.`, R`Hai nghiệm $\dfrac\pi4$ và $\dfrac{3\pi}4$. Đáp số: <b>2</b>.`) },
+  ],
+  "cap-so": [
+    { type: "mc", q: R`Cấp số cộng $(u_n)$ có $u_1=3$, công sai $d=2$. Số hạng $u_{10}$ bằng`, opts: ["23", "21", "20", "19"], ans: 1,
+      sol: S(R`$u_n=u_1+(n-1)d$.`, R`$u_{10}=3+9\cdot2=21$. Chọn <b>B</b>.`) },
+    { type: "mc", q: R`Cấp số nhân $(u_n)$ có $u_1=2$, công bội $q=3$. Số hạng $u_4$ bằng`, opts: ["18", "162", "54", "24"], ans: 2,
+      sol: S(R`$u_n=u_1\cdot q^{n-1}$.`, R`$u_4=2\cdot3^3=54$. Chọn <b>C</b>.`) },
+    { type: "tf", q: R`Cho cấp số cộng $(u_n)$ có $u_1=1$, công sai $d=3$.`, items: [
+      [R`$u_5=13$.`, true],
+      [R`Tổng $5$ số hạng đầu $S_5=35$.`, true],
+      [R`$100$ là một số hạng của cấp số cộng.`, true],
+      [R`Dãy số đã cho là dãy giảm.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $u_5=1+4\cdot3=13$.`, R`b) <b>Đúng</b>: $S_5=\dfrac{5(u_1+u_5)}2=\dfrac{5\cdot14}2=35$.`, R`c) <b>Đúng</b>: $1+3(n-1)=100\iff n=34\in\mathbb N^*$, tức $u_{34}=100$.`, R`d) <b>Sai</b>: $d=3>0$ nên dãy tăng.`) },
+    { type: "sa", q: R`Tính tổng $S=1+\dfrac12+\dfrac14+\dfrac18+\cdots$`, ans: 2,
+      sol: S(R`Đây là cấp số nhân lùi vô hạn với $u_1=1$, $q=\dfrac12$ ($|q|<1$).`, R`$S=\dfrac{u_1}{1-q}=\dfrac1{1-\frac12}=2$. Đáp số: <b>2</b>.`) },
+  ],
+  "gioi-han": [
+    { type: "mc", q: R`$\displaystyle\lim_{x\to+\infty}\frac{2x^2+1}{x^2-3}$ bằng`, opts: ["0", "2", R`$+\infty$`, R`$-\frac13$`], ans: 1,
+      sol: S(R`Chia cả tử và mẫu cho $x^2$: $\dfrac{2+\frac1{x^2}}{1-\frac3{x^2}}\to\dfrac{2}{1}=2$.`, R`Chọn <b>B</b>.`) },
+    { type: "mc", q: R`$\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}$ bằng`, opts: ["0", "2", "4", "Không tồn tại"], ans: 2,
+      sol: S(R`Dạng $\dfrac00$. Phân tích: $\dfrac{x^2-4}{x-2}=\dfrac{(x-2)(x+2)}{x-2}=x+2$ với $x\ne2$.`, R`$\lim\limits_{x\to2}(x+2)=4$. Chọn <b>C</b>.`) },
+    { type: "sa", q: R`Tính $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}{x}$ (viết dạng số thập phân).`, ans: 0.25,
+      sol: S(R`Dạng $\dfrac00$, nhân liên hợp: $\dfrac{\sqrt{x+4}-2}{x}=\dfrac{(x+4)-4}{x\big(\sqrt{x+4}+2\big)}=\dfrac1{\sqrt{x+4}+2}$.`, R`Khi $x\to0$: $\dfrac1{2+2}=\dfrac14=0{,}25$. Đáp số: <b>0,25</b>.`) },
+  ],
+  "dao-ham": [
+    { type: "mc", q: R`Cho $y=\ln(2x+1)$. Giá trị $y'(0)$ bằng`, opts: ["1", "2", R`$\frac12$`, "0"], ans: 1,
+      sol: S(R`$(\ln u)'=\dfrac{u'}u$ với $u=2x+1$, $u'=2$: $y'=\dfrac2{2x+1}$.`, R`$y'(0)=\dfrac21=2$. Chọn <b>B</b>.`) },
+    { type: "tf", q: R`Cho hàm số $f(x)=x^2-3x$ có đồ thị $(C)$. Xét tiếp tuyến của $(C)$ tại điểm có hoành độ $x_0=1$.`, items: [
+      [R`$f(1)=-2$.`, true],
+      [R`$f'(1)=-1$.`, true],
+      [R`Phương trình tiếp tuyến là $y=-x-1$.`, true],
+      [R`Tiếp tuyến song song với đường thẳng $y=x$.`, false]],
+      sol: S(R`a) <b>Đúng</b>: $f(1)=1-3=-2$.`, R`b) <b>Đúng</b>: $f'(x)=2x-3$, $f'(1)=-1$.`, R`c) <b>Đúng</b>: $y=f'(1)(x-1)+f(1)=-(x-1)-2=-x-1$.`, R`d) <b>Sai</b>: tiếp tuyến có hệ số góc $-1$, còn $y=x$ có hệ số góc $1$, nên không song song (thực ra hai đường vuông góc vì $(-1)\cdot1=-1$).`) },
+    { type: "sa", q: R`Cho $f(x)=\sin2x$. Tính $f'(0)$.`, ans: 2,
+      sol: S(R`$(\sin u)'=u'\cos u$ với $u=2x$: $f'(x)=2\cos2x$.`, R`$f'(0)=2\cos0=2$. Đáp số: <b>2</b>.`) },
+  ],
+  "thuc-te": [
+    { type: "sa", q: R`Lợi nhuận (triệu đồng) của một xưởng khi bán $x$ sản phẩm là $P(x)=-x^2+40x-100$ với $0\le x\le40$. Lợi nhuận lớn nhất là bao nhiêu triệu đồng?`, ans: 300,
+      sol: S(R`<b>Làm rõ đề</b>: cần tìm giá trị lớn nhất của $P(x)$ trên $[0;40]$.`, R`$P'(x)=-2x+40=0\iff x=20$.`, R`$P(0)=-100$, $P(20)=-400+800-100=300$, $P(40)=-100$.`, R`Lợi nhuận lớn nhất là <b>300</b> triệu đồng (khi bán 20 sản phẩm).`) },
+    { type: "mc", q: R`Dân số một huyện hiện là $90$ nghìn người và tăng theo công thức $S=A\cdot e^{rt}$ với tỉ lệ tăng $r=1\%$/năm. Sau $10$ năm, dân số huyện khoảng bao nhiêu nghìn người?`, opts: ["99", "99,5", "100,5", "91"], ans: 1,
+      sol: S(R`$A=90$, $r=0{,}01$, $t=10$: $S=90\cdot e^{0{,}01\cdot10}=90e^{0{,}1}$.`, R`$90e^{0{,}1}\approx90\cdot1{,}10517\approx99{,}47$ nghìn người, gần nhất với $99{,}5$. Chọn <b>B</b>.`) },
+  ],
+  "meo-casio": [
+    { type: "mc", q: R`Trên máy tính fx-580VN X, để tính $C_{10}^3$ ta bấm`, opts: ["10 SHIFT × 3", "10 SHIFT ÷ 3", "10 SHIFT x⁻¹ 3", "10 ALPHA ÷ 3"], ans: 1,
+      sol: S(R`Tổ hợp (nCr) nằm ở phím <b>SHIFT ÷</b>; chỉnh hợp (nPr) ở <b>SHIFT ×</b>; giai thừa ở <b>SHIFT x⁻¹</b>.`, R`Bấm 10 SHIFT ÷ 3 = được $120$. Chọn <b>B</b>.`) },
+  ],
+};
+
+/* ================== ỨNG DỤNG ================== */
+const EXAM_DATE = new Date("2027-06-11T07:30:00+07:00"); // dự kiến, theo Bộ GD&ĐT
+const GROUPS = [
+  { name: "Trọng tâm lớp 12", ids: ["ham-so", "tich-phan", "oxyz", "thong-ke", "xac-suat"] },
+  { name: "Kiến thức lớp 10 – 11", ids: ["mu-logarit", "hhkg", "luong-giac", "cap-so", "gioi-han", "dao-ham"] },
+  { name: "Tổng hợp", ids: ["thuc-te", "meo-casio"] },
+];
+const LEVELS = { 1: ["Nhận biết", "lv1"], 2: ["Thông hiểu", "lv2"], 3: ["Vận dụng", "lv3"] };
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const chap = (id) => CHAPTERS.find((c) => c.id === id);
+const allTopics = () => CHAPTERS.flatMap((c) => c.topics.map((t) => ({ ...t, chap: c })));
+const keyOf = (c, t) => `${c}/${t}`;
+
+/* ---------- thoát kí tự < > trong công thức để trình duyệt không hiểu nhầm là thẻ HTML ---------- */
+const fixMath = (h) => (h || "").replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g, (m) => m.replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+CHAPTERS.forEach((c) => c.topics.forEach((t) => (t.html = fixMath(t.html))));
+Object.values(QUIZ).forEach((list) => list.forEach((q) => {
+  q.q = fixMath(q.q); q.sol = fixMath(q.sol);
+  if (q.opts) q.opts = q.opts.map(fixMath);
+  if (q.items) q.items = q.items.map(([t, v]) => [fixMath(t), v]);
+}));
+
+/* ---------- lưu trữ cục bộ ---------- */
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("toan12_" + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("toan12_" + k, JSON.stringify(v)); } catch {} },
+};
+let saved = new Set(store.get("saved", []));
+let done = new Set(store.get("done", []));
+let quizBest = store.get("quiz", {});
+const persist = () => { store.set("saved", [...saved]); store.set("done", [...done]); store.set("quiz", quizBest); };
+
+/* ---------- tiện ích ---------- */
+const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const strip = (h) => h.replace(/<[^>]+>/g, " ").replace(/\$\$?[^$]*\$\$?/g, " ").replace(/\s+/g, " ").trim();
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800); }
+function renderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false, strict: false });
+  }
+}
+/* ---------- công thức dài: tự xuống dòng / thu nhỏ để vừa màn hình điện thoại ---------- */
+function splitTop(tex, sepRe) {
+  // tách theo dấu cách lớn (\qquad, \quad) chỉ ở cấp ngoài cùng (không nằm trong {...} hay \begin...\end)
+  const parts = []; let depth = 0, env = 0, last = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i];
+    if (ch === "{") depth++; else if (ch === "}") depth--;
+    else if (tex.startsWith("\\begin", i)) env++; else if (tex.startsWith("\\end", i)) env--;
+    else if (ch === "\\" && depth === 0 && env === 0) {
+      const m = tex.slice(i).match(sepRe);
+      if (m) { parts.push(tex.slice(last, i).replace(/[,;]\s*$/, "")); i += m[0].length - 1; last = i + 1; }
+    }
+  }
+  parts.push(tex.slice(last));
+  return parts.map((s) => s.trim()).filter(Boolean);
+}
+function fitFormulas(root) {
+  if (!window.katex) return;
+  $$(".formula", root).forEach((f) => {
+    const body = $(".fbody", f); if (!body) return;
+    const tex = decodeURIComponent(f.dataset.tex);
+    const draw = (t) => { body.innerHTML = katex.renderToString(t, { displayMode: true, throwOnError: false, strict: false }); };
+    const over = () => body.scrollWidth > body.clientWidth + 1;
+    f.classList.remove("shrink", "shrink2", "scrollx");
+    draw(tex);
+    if (!over()) return;
+    for (const sep of [/^\\qquad/, /^\\q?quad/]) {
+      const parts = splitTop(tex, sep);
+      if (parts.length > 1) { draw("\\begin{gathered}" + parts.join("\\\\[4pt]") + "\\end{gathered}"); if (!over()) return; }
+    }
+    f.classList.add("shrink"); if (!over()) return;
+    f.classList.add("shrink2"); if (!over()) return;
+    f.classList.add("scrollx");
+  });
+}
+let fitT; const refit = () => { clearTimeout(fitT); fitT = setTimeout(() => fitFormulas($("#main")), 150); };
+window.addEventListener("resize", refit);
+if (document.fonts) { document.fonts.addEventListener?.("loadingdone", refit); document.fonts.ready.then(refit); }
+
+function chapPct(c) { const n = c.topics.filter((t) => done.has(keyOf(c.id, t.id))).length; return Math.round((n / c.topics.length) * 100); }
+
+/* ---------- chỉ mục tìm kiếm (không dấu) ---------- */
+const INDEX = allTopics().map((t) => ({
+  t, title: norm(t.title), tags: norm(t.tags), body: norm(strip(t.html)), chapT: norm(t.chap.title), plain: strip(t.html),
+}));
+const STOP = new Set("giai thich giup em minh toi cach tim la gi nhu the nao cho voi ve hoi lam sao the nao bai tap dang cua va cac mot nhung khi nao duoc khong a oi nhe di".split(" "));
+function search(q, limit = 30) {
+  const nq = norm(q); if (!nq) return [];
+  let words = nq.split(" ").filter((w) => w.length > 0);
+  const core = words.filter((w) => !STOP.has(w));
+  if (core.length) words = core;
+  const res = [];
+  for (const it of INDEX) {
+    let s = 0, hit = 0;
+    for (const w of words) {
+      const re = new RegExp("(^| )" + w);
+      let ws = 0;
+      if (re.test(it.title)) ws += 6; if (re.test(it.tags)) ws += 4; if (re.test(it.chapT)) ws += 2; if (re.test(it.body)) ws += 1;
+      if (ws) hit++; s += ws;
+    }
+    const phrase = words.join(" ");
+    if (words.length > 1 && (it.title.includes(phrase) || it.tags.includes(phrase))) s += 12;
+    if (hit < Math.max(1, Math.ceil(words.length * 0.6))) continue;
+    res.push({ ...it, score: s + hit * 3 });
+  }
+  return res.sort((a, b) => b.score - a.score).slice(0, limit);
+}
+function highlight(text, q) {
+  const words = norm(q).split(" ").filter((w) => w.length > 1 && !STOP.has(w));
+  if (!words.length) return esc(text);
+  // vị trí trùng khớp trên chuỗi không dấu (giữ cùng độ dài nhờ thay thế 1-1)
+  const base = [...text].map((ch) => norm(ch) || " ").join("");
+  const marks = new Array(text.length).fill(false);
+  for (const w of words) { let i = -1; while ((i = base.indexOf(w, i + 1)) !== -1) for (let k = i; k < i + w.length; k++) marks[k] = true; }
+  let out = "", open = false;
+  [...text].forEach((ch, i) => { if (marks[i] && !open) { out += "<mark>"; open = true; } if (!marks[i] && open) { out += "</mark>"; open = false; } out += esc(ch); });
+  return out + (open ? "</mark>" : "");
+}
+
+/* ---------- khung trang ---------- */
+function sidebar(active) {
+  const link = (href, label, key, extra = "") => `<a href="${href}" class="${active === key ? "active" : ""}">${label}${extra}</a>`;
+  let h = `<h4>Bắt đầu</h4>
+    ${link("#/", "🏠 Trang chủ", "home")}
+    ${link("#/de-thi", "📝 Cấu trúc đề thi 2027", "de-thi")}
+    ${link("#/luyen", "🎯 Luyện nhanh", "luyen")}
+    ${link("#/so-tay", "⭐ Sổ tay công thức", "so-tay", `<span class="pct">${saved.size || ""}</span>`)}`;
+  let n = 0;
+  for (const g of GROUPS) {
+    h += `<h4>${g.name}</h4>`;
+    for (const id of g.ids) { const c = chap(id); n++; h += link(`#/chuong/${c.id}`, `<span class="num">${n}</span>${c.title}`, "c:" + c.id, `<span class="pct">${chapPct(c) ? chapPct(c) + "%" : ""}</span>`); }
+  }
+  $("#side").innerHTML = h;
+}
+function orderedChapters() { return GROUPS.flatMap((g) => g.ids.map(chap)); }
+
+/* ---------- trang chủ ---------- */
+function pageHome() {
+  const total = allTopics().length;
+  const quizDone = Object.keys(quizBest).length;
+  const chips = [["Cực trị", "ham-so", "cuc-tri"], ["Tiệm cận", "ham-so", "tiem-can"], ["Bảng nguyên hàm", "tich-phan", "nguyen-ham"], ["Mặt cầu", "oxyz", "mat-cau"], ["Xác suất có điều kiện", "xac-suat", "xs-dieu-kien"], ["Độ lệch chuẩn", "thong-ke", "phuong-sai"], ["Lãi kép", "mu-logarit", "lai-kep"], ["Logarit", "mu-logarit", "logarit"]];
+  let n = 0;
+  return `
+  <section class="hero">
+    <h1>Ôn thi tốt nghiệp THPT môn Toán 2027</h1>
+    <p class="lead">Chọn chương, rồi chọn bài là xem được ngay công thức, dạng bài và mẹo bấm máy.</p>
+    <div class="quickhero" role="search" aria-label="Tra cứu nhanh">
+      <label class="sel"><span class="sel-lb">① Chọn chương</span><select id="heroChap" aria-label="Chọn chương"></select></label>
+      <label class="sel"><span class="sel-lb">② Chọn bài / chủ đề</span><select id="heroTopic" aria-label="Chọn bài hoặc chủ đề"></select></label>
+      <button class="btn primary" id="heroGo">Mở bài →</button>
+    </div>
+    <form class="smallsearch" onsubmit="event.preventDefault();location.hash='#/tim?q='+encodeURIComponent(this.q.value)">
+      <span class="ico">🔍</span><input name="q" placeholder="Hoặc gõ từ khóa (có dấu hay không dấu đều được): tiem can, mặt cầu…" autocomplete="off" aria-label="Tìm theo từ khóa">
+    </form>
+    <div class="chips"><span class="muted" style="font-size:.85rem;align-self:center">Hay tra:</span>${chips.map(([l, c, t]) => `<a class="chip" href="#/chuong/${c}/${t}">${l}</a>`).join("")}</div>
+    <div class="countdown" id="cd"></div>
+  </section>
+
+  <h2>Tiến độ của em</h2>
+  <div class="grid stats">
+    <div class="card stat"><b>${done.size}/${total}</b><span class="muted">chủ đề đã ôn</span></div>
+    <div class="card stat"><b>${saved.size}</b><span class="muted">công thức trong sổ tay</span></div>
+    <div class="card stat"><b>${quizDone}</b><span class="muted">chương đã luyện</span></div>
+  </div>
+
+  <h2>Lối tắt</h2>
+  <div class="grid g3">
+    <a class="card chapcard" href="#/de-thi"><span class="emoji">📝</span><h3>Cấu trúc đề 2027</h3><span class="muted">3 phần, 34 ý, 90 phút. Cách tính điểm phần Đúng/Sai.</span></a>
+    <a class="card chapcard" href="#/luyen/tron"><span class="emoji">🎯</span><h3>Đề trộn nhanh</h3><span class="muted">Câu ngẫu nhiên từ mọi chương, chấm điểm như đề thật.</span></a>
+    <a class="card chapcard" href="#/so-tay"><span class="emoji">⭐</span><h3>Sổ tay công thức</h3><span class="muted">Những công thức em đã lưu, xem lại hoặc in ra giấy.</span></a>
+  </div>
+
+  ${GROUPS.map((g) => `<h2>${g.name}</h2><div class="grid g2">${g.ids.map(chap).map((c) => `
+    <a class="card chapcard" href="#/chuong/${c.id}">
+      <span class="emoji">${c.emoji}</span><h3>${++n}. ${c.title}</h3>
+      <span class="muted" style="font-size:.9rem">${c.desc}</span>
+      <span class="muted" style="font-size:.78rem">${c.topics.length} chủ đề · ${(QUIZ[c.id] || []).length} câu luyện · đã ôn ${chapPct(c)}%</span>
+      <div class="bar"><i style="width:${chapPct(c)}%"></i></div>
+    </a>`).join("")}</div>`).join("")}`;
+}
+function tickCountdown() {
+  const el = $("#cd"); if (!el) return;
+  let ms = EXAM_DATE - new Date();
+  if (ms <= 0) { el.innerHTML = `<b>Chúc em thi tốt! 🍀</b>`; return; }
+  const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), m = Math.floor((ms % 36e5) / 6e4), s = Math.floor((ms % 6e4) / 1e3);
+  el.innerHTML = `<span class="muted" style="width:100%;font-size:.88rem">Còn lại đến kỳ thi (dự kiến 11/6/2027):</span>
+    <div class="cd-box"><b>${d}</b><span>ngày</span></div><div class="cd-box"><b>${h}</b><span>giờ</span></div>
+    <div class="cd-box"><b>${m}</b><span>phút</span></div><div class="cd-box"><b>${s}</b><span>giây</span></div>`;
+}
+setInterval(tickCountdown, 1000);
+
+/* ---------- trang chương ---------- */
+function topicCard(c, t, q) {
+  const k = keyOf(c.id, t.id), [lv, cls] = LEVELS[t.level];
+  return `<article class="card topic" id="t-${t.id}">
+    <div class="topic-head"><h3>${q ? highlight(t.title, q) : t.title}</h3><span class="pill ${cls}">${lv}</span></div>
+    <div class="topic-body">${t.html}</div>
+    <div class="topic-actions">
+      <button class="btn ${saved.has(k) ? "saved" : ""}" data-save="${k}">${saved.has(k) ? "★ Đã lưu sổ tay" : "☆ Lưu vào sổ tay"}</button>
+      <button class="btn ${done.has(k) ? "on" : ""}" data-done="${k}">${done.has(k) ? "✓ Đã ôn" : "○ Đánh dấu đã ôn"}</button>
+      <button class="btn" data-link="${k}">🔗 Chép liên kết</button>
+    </div></article>`;
+}
+function pageChapter(id, topicId) {
+  const c = chap(id); if (!c) return pageNotFound();
+  const idx = orderedChapters().indexOf(c), prev = orderedChapters()[idx - 1], next = orderedChapters()[idx + 1];
+  const lvFilter = store.get("lv", 0);
+  return `<div class="chap-layout"><div class="chap-main"><div class="crumbs"><a href="#/">Trang chủ</a> › ${c.grade}</div>
+  <h1>${c.emoji} ${c.title}</h1>
+  <p class="lead">${c.desc}</p>
+  <div class="bar" style="max-width:320px"><i style="width:${chapPct(c)}%"></i></div>
+  <div class="muted" style="font-size:.82rem;margin-top:.2rem">Đã ôn ${chapPct(c)}% chương này</div>
+  <div class="tabs" role="group" aria-label="Lọc theo mức độ">
+    ${[[0, "Tất cả"], [1, "Nhận biết"], [2, "Thông hiểu"], [3, "Vận dụng"]].map(([v, l]) => `<button data-lv="${v}" class="${lvFilter == v ? "active" : ""}">${l}</button>`).join("")}
+    <a class="btn primary" style="margin-left:auto" href="#/luyen/${c.id}">🎯 Luyện chương này</a>
+  </div>
+  <nav class="toc">${c.topics.map((t) => `<a href="#/chuong/${c.id}/${t.id}">${t.title}</a>`).join("")}</nav>
+  ${c.topics.filter((t) => !lvFilter || t.level == lvFilter).map((t) => topicCard(c, t)).join("") || `<div class="empty">Chương này chưa có chủ đề ở mức độ này.</div>`}
+  <div style="display:flex;justify-content:space-between;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap">
+    ${prev ? `<a class="btn" href="#/chuong/${prev.id}">← ${prev.title}</a>` : "<span></span>"}
+    ${next ? `<a class="btn" href="#/chuong/${next.id}">${next.title} →</a>` : ""}
+  </div></div>
+  <aside class="chap-aside" aria-label="Mục lục chương"><div class="aside-in">
+    <div class="aside-h">Trong chương này</div>
+    ${c.topics.map((t, i) => `<a href="#/chuong/${c.id}/${t.id}" class="${t.id === topicId ? "on" : ""} ${done.has(keyOf(c.id, t.id)) ? "done" : ""}"><span>${i + 1}</span>${t.title}</a>`).join("")}
+    <a class="btn primary" style="margin-top:.8rem;width:100%;justify-content:center" href="#/luyen/${c.id}">🎯 Luyện chương này</a>
+  </div></aside></div>`;
+}
+
+/* ---------- tìm kiếm ---------- */
+function pageSearch(q) {
+  return `<div class="crumbs"><a href="#/">Trang chủ</a></div><h1>🔍 Tìm theo từ khóa</h1>
+  <form class="smallsearch" id="sform" style="margin-bottom:1rem"><span class="ico">🔍</span><input id="sq" value="${esc(q)}" placeholder="Ví dụ: tiem can, tích phân, mặt cầu, bayes…" autocomplete="off" aria-label="Từ khóa"></form>
+  <div id="sres">${searchResults(q)}</div>`;
+}
+function searchResults(q) {
+  if (!q.trim()) return `<div class="muted">Gõ từ khóa ở trên. Hoặc dùng hai thanh <b>Chương</b> và <b>Bài / chủ đề</b> trên cùng để tra nhanh.</div>`;
+  const res = search(q);
+  return `<p class="lead">${res.length ? `Tìm thấy ${res.length} chủ đề cho “${esc(q)}”.` : ""}</p>
+  ${res.length ? res.map((r) => `<a class="card result" href="#/chuong/${r.t.chap.id}/${r.t.id}">
+      <div class="where">${r.t.chap.emoji} ${r.t.chap.title} · <span class="pill ${LEVELS[r.t.level][1]}">${LEVELS[r.t.level][0]}</span></div>
+      <h3>${highlight(r.t.title, q)}</h3>
+      <div class="snip">${highlight(r.plain.slice(0, 160), q)}…</div></a>`).join("")
+    : `<div class="card empty">Chưa tìm thấy. Em thử từ khóa ngắn hơn, ví dụ “tiệm cận”, “mặt phẳng”, “bayes”.<br><br>Hoặc dùng hai thanh <b>Chương</b> và <b>Bài / chủ đề</b> ở đầu trang.</div>`}`;
+}
+
+/* ---------- cấu trúc đề ---------- */
+function pageExam() {
+  return `<div class="crumbs"><a href="#/">Trang chủ</a></div>
+  <h1>📝 Cấu trúc đề thi tốt nghiệp THPT môn Toán</h1>
+  <p class="lead">Áp dụng từ năm 2025 và giữ nguyên ở đề 2026. Kỳ thi 2027 dự kiến diễn ra ngày 11 – 12/6/2027.</p>
+  <div class="grid stats">
+    <div class="card stat"><b>90 phút</b><span class="muted">thời gian làm bài</span></div>
+    <div class="card stat"><b>22 câu</b><span class="muted">3 phần, 34 ý chấm điểm</span></div>
+    <div class="card stat"><b>10 điểm</b><span class="muted">toàn bài trắc nghiệm</span></div>
+  </div>
+
+  <h2>Ba phần của đề</h2>
+  <div class="grid">
+    <div class="card part"><h3><span>Phần I. Trắc nghiệm nhiều lựa chọn</span><span class="pill lv2">3,0 điểm</span></h3>
+      <p>12 câu, mỗi câu 4 phương án A, B, C, D, chỉ một đúng. <b>Mỗi câu đúng 0,25 điểm.</b> Chủ yếu ở mức nhận biết, thông hiểu.</p>
+      <p class="muted">Mẹo: làm phần này trong khoảng 20 – 25 phút, dùng CALC/TABLE để thử đáp án.</p></div>
+    <div class="card part"><h3><span>Phần II. Trắc nghiệm đúng/sai</span><span class="pill lv2">4,0 điểm</span></h3>
+      <p>4 câu, mỗi câu có 4 ý a), b), c), d). Em chọn Đúng hoặc Sai cho từng ý. Các ý thường tăng dần độ khó.</p>
+      <div class="tablewrap"><table class="tb score-tbl">
+        <tr><th>Số ý đúng trong 1 câu</th><th>Điểm câu đó</th></tr>
+        <tr><td>1 ý</td><td>0,1</td></tr><tr><td>2 ý</td><td>0,25</td></tr>
+        <tr><td>3 ý</td><td>0,5</td></tr><tr><td>Cả 4 ý</td><td>1,0</td></tr></table></div>
+      <p class="muted">Mẹo: ý a), b) thường dễ, đừng bỏ trống. Đúng 4/4 ý được gấp đôi 3/4 ý, nên kiểm tra kĩ ý cuối.</p></div>
+    <div class="card part"><h3><span>Phần III. Trắc nghiệm trả lời ngắn</span><span class="pill lv3">3,0 điểm</span></h3>
+      <p>6 câu, em tự tính ra một số rồi tô vào phiếu (tối đa 4 kí tự, kể cả dấu “−” và dấu “,”). <b>Mỗi câu đúng 0,5 điểm.</b> Mức vận dụng, nhiều câu gắn với thực tế.</p>
+      <p class="muted">Mẹo: đọc kĩ yêu cầu làm tròn và đơn vị. Kết quả ví dụ “12,49” chiếm đủ 4 ô.</p></div>
+  </div>
+
+  <h2>Nội dung kiến thức</h2>
+  <div class="card">
+    <p>Chủ yếu là chương trình <b>lớp 12</b>, có thêm một phần lớp 10 – 11. Câu đúng/sai và trả lời ngắn hay dùng tình huống thực tế (kinh tế, kĩ thuật, y tế, khoa học).</p>
+    ${TB(["Mảng", "Chủ đề trọng tâm", "Xem"], [
+      ["Giải tích 12", "Đơn điệu, cực trị, GTLN – GTNN, tiệm cận, đồ thị; nguyên hàm, tích phân, diện tích, thể tích", `<a href="#/chuong/ham-so">Hàm số</a> · <a href="#/chuong/tich-phan">Tích phân</a>`],
+      ["Hình học 12", "Vectơ, tọa độ Oxyz, mặt phẳng, đường thẳng, mặt cầu, góc, khoảng cách", `<a href="#/chuong/oxyz">Oxyz</a>`],
+      ["Thống kê – Xác suất", "Mẫu ghép nhóm (tứ phân vị, phương sai, độ lệch chuẩn); xác suất có điều kiện, toàn phần, Bayes", `<a href="#/chuong/thong-ke">Thống kê</a> · <a href="#/chuong/xac-suat">Xác suất</a>`],
+      ["Lớp 10 – 11", "Mũ – logarit, lượng giác, cấp số, giới hạn, đạo hàm, hình học không gian", `<a href="#/chuong/mu-logarit">Mũ – Log</a> · <a href="#/chuong/hhkg">HHKG</a>`],
+    ])}
+  </div>
+  <p class="muted" style="font-size:.82rem;margin-top:1rem">Nguồn: tổng hợp từ thông tin Bộ GD&ĐT công bố cho kỳ thi 2025, 2026 và thời gian dự kiến kỳ thi 2027. Khi Bộ công bố đề minh họa 2027, hãy đối chiếu lại.</p>`;
+}
+
+/* ---------- luyện nhanh ---------- */
+let quizState = null;
+function pageQuizHome(id) {
+  const list = orderedChapters().filter((c) => QUIZ[c.id]);
+  let qs, title;
+  if (id === "tron") {
+    const all = list.flatMap((c) => QUIZ[c.id].map((q) => ({ ...q, chap: c })));
+    const pick = (type, n) => all.filter((q) => q.type === type && !/câu trên|Vẫn mẫu|mẫu số liệu trên/.test(q.q)).sort(() => Math.random() - 0.5).slice(0, n);
+    qs = [...pick("mc", 6), ...pick("tf", 2), ...pick("sa", 3)];
+    title = "🎯 Đề trộn nhanh (6 + 2 + 3 câu)";
+  } else if (id && QUIZ[id]) {
+    qs = QUIZ[id].map((q) => ({ ...q, chap: chap(id) })); title = `🎯 Luyện: ${chap(id).title}`;
+  }
+  const head = `<div class="crumbs"><a href="#/">Trang chủ</a> › Luyện nhanh</div>
+    <h1>${title || "🎯 Luyện nhanh"}</h1>
+    <p class="lead">Ba dạng câu như đề thật. Chọn xong là thấy đáp án và lời giải. Điểm quy đổi theo thang của Bộ.</p>
+    <div class="quizpick">
+      <label class="sel"><span class="sel-lb">Chọn chương để luyện</span><select onchange="if(this.value)location.hash='#/luyen/'+this.value" aria-label="Chọn chương để luyện">
+        <option value="">Bấm để chọn…</option>
+        ${GROUPS.map((g) => `<optgroup label="${g.name}">${g.ids.map(chap).filter((c) => QUIZ[c.id]).map((c) => `<option value="${c.id}" ${id === c.id ? "selected" : ""}>${c.title} (${QUIZ[c.id].length} câu${quizBest[c.id] != null ? `, tốt nhất ${quizBest[c.id]}%` : ""})</option>`).join("")}</optgroup>`).join("")}
+      </select></label>
+      <a class="btn ${id === "tron" ? "primary" : ""}" href="#/luyen/tron">🎲 Đề trộn</a>
+    </div>`;
+  if (!qs) return head + `<div class="card empty">Chọn một chương ở thanh trên hoặc bấm <b>Đề trộn</b> để bắt đầu.</div>`;
+  quizState = { id, qs, res: qs.map(() => null) };
+  const typeName = { mc: "Phần I · Nhiều lựa chọn", tf: "Phần II · Đúng / Sai", sa: "Phần III · Trả lời ngắn" };
+  const body = qs.map((q, i) => {
+    let inner = "";
+    if (q.type === "mc") inner = `<div class="opts">${q.opts.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}"><span class="lt">${"ABCD"[j]}.</span><span>${o}</span></button>`).join("")}</div>`;
+    if (q.type === "tf") inner = `<table class="tf">${q.items.map((it, j) => `<tr><td>${"abcd"[j]}) ${it[0]}</td><td style="white-space:nowrap"><button class="tfb" data-q="${i}" data-i="${j}" data-v="1">Đ</button><button class="tfb" data-q="${i}" data-i="${j}" data-v="0">S</button></td></tr>`).join("")}</table>
+      <button class="btn primary" style="margin-top:.5rem" data-check="${i}">Kiểm tra</button>`;
+    if (q.type === "sa") inner = `<div class="short"><input inputmode="decimal" placeholder="Đáp số" data-sa="${i}" aria-label="Đáp số câu ${i + 1}"><button class="btn primary" data-check="${i}">Kiểm tra</button><span class="muted" style="font-size:.82rem">Dùng dấu phẩy hoặc chấm cho số thập phân</span></div>`;
+    return `<div class="card q" id="q${i}"><div class="qtype">Câu ${i + 1} · ${typeName[q.type]}${id === "tron" ? ` · ${q.chap.title}` : ""}</div>
+      <div class="stem">${q.q}</div>${inner}<div class="sol" id="sol${i}"></div></div>`;
+  }).join("");
+  return head + body + `<div class="scorebar" id="scorebar"></div>`;
+}
+function maxPts(q) { return q.type === "mc" ? 0.25 : q.type === "tf" ? 1 : 0.5; }
+function updateScore() {
+  if (!quizState) return;
+  const { qs, res } = quizState;
+  const got = res.reduce((s, r) => s + (r ? r.pts : 0), 0), max = qs.reduce((s, q) => s + maxPts(q), 0);
+  const answered = res.filter(Boolean).length;
+  const pct = Math.round((got / max) * 100);
+  $("#scorebar").innerHTML = `<b><span class="hide-m">Đã làm </span>${answered}/${qs.length}<span class="show-m"> câu</span></b><span><span class="hide-m">Điểm: </span><b>${got.toFixed(2).replace(".", ",")}</b> / ${max.toFixed(2).replace(".", ",")}</span>
+    <span class="muted approx">≈ ${(got / max * 10).toFixed(1).replace(".", ",")} / 10</span><span class="spacer"></span>
+    <button class="btn" onclick="route()">↻ Làm lại</button>`;
+  if (answered === qs.length && quizState.id !== "tron") { quizBest[quizState.id] = Math.max(quizBest[quizState.id] || 0, pct); persist(); }
+}
+function showSol(i, ok, text) {
+  const el = $("#sol" + i);
+  el.innerHTML = `<div class="verdict ${ok ? "ok" : "no"}">${text}</div><div class="soltitle">Lời giải chi tiết</div>${quizState.qs[i].sol}`;
+  el.classList.add("show"); renderMath(el); updateScore();
+}
+function handleQuizClick(e) {
+  const b = e.target.closest("button"); if (!b || !quizState) return;
+  if (b.classList.contains("opt")) {
+    const i = +b.dataset.q, j = +b.dataset.o, q = quizState.qs[i]; if (quizState.res[i]) return;
+    const ok = j === q.ans; quizState.res[i] = { pts: ok ? 0.25 : 0 };
+    $$(`.opt[data-q="${i}"]`).forEach((o) => { const k = +o.dataset.o; if (k === q.ans) o.classList.add("right"); else if (k === j) o.classList.add("wrong"); o.disabled = true; });
+    showSol(i, ok, ok ? "✓ Chính xác! +0,25 điểm" : `✗ Chưa đúng. Đáp án ${"ABCD"[q.ans]}.`);
+  }
+  if (b.classList.contains("tfb")) {
+    const i = +b.dataset.q; if (quizState.res[i]) return;
+    $$(`.tfb[data-q="${i}"][data-i="${b.dataset.i}"]`).forEach((x) => x.classList.remove("sel")); b.classList.add("sel");
+  }
+  if (b.dataset.check != null) {
+    const i = +b.dataset.check, q = quizState.qs[i]; if (quizState.res[i]) return;
+    if (q.type === "tf") {
+      const picks = q.items.map((_, j) => { const s = $(`.tfb.sel[data-q="${i}"][data-i="${j}"]`); return s ? s.dataset.v === "1" : null; });
+      if (picks.includes(null)) { toast("Em chọn Đ hoặc S cho đủ 4 ý nhé"); return; }
+      let n = 0;
+      q.items.forEach((it, j) => {
+        const right = picks[j] === it[1]; if (right) n++;
+        $$(`.tfb[data-q="${i}"][data-i="${j}"]`).forEach((x) => { x.disabled = true; if (x.classList.contains("sel")) x.classList.add(right ? "right" : "wrong"); });
+      });
+      const pts = [0, 0.1, 0.25, 0.5, 1][n]; quizState.res[i] = { pts };
+      const key = q.items.map((it, j) => `${"abcd"[j]}) ${it[1] ? "Đúng" : "Sai"}`).join(" · ");
+      showSol(i, n === 4, `Em đúng ${n}/4 ý → ${String(pts).replace(".", ",")} điểm. Đáp án: ${key}`);
+    }
+    if (q.type === "sa") {
+      const inp = $(`input[data-sa="${i}"]`); const v = parseFloat(inp.value.replace(",", ".").replace(/\s/g, ""));
+      if (isNaN(v)) { toast("Em nhập một số nhé"); return; }
+      const ok = Math.abs(v - q.ans) < 1e-6; quizState.res[i] = { pts: ok ? 0.5 : 0 };
+      inp.classList.add(ok ? "right" : "wrong"); inp.disabled = true; b.disabled = true;
+      showSol(i, ok, ok ? "✓ Chính xác! +0,5 điểm" : `✗ Chưa đúng. Đáp số: ${String(q.ans).replace(".", ",")}`);
+    }
+  }
+}
+
+/* ---------- sổ tay ---------- */
+function pageNotebook() {
+  const items = allTopics().filter((t) => saved.has(keyOf(t.chap.id, t.id)));
+  return `<div class="crumbs"><a href="#/">Trang chủ</a></div><h1>⭐ Sổ tay công thức</h1>
+  <p class="lead">Những phần em đã lưu. Sổ tay được giữ trên trình duyệt của máy này.</p>
+  ${items.length ? `<div class="tabs"><button onclick="window.print()">🖨️ In sổ tay</button></div>` + items.map((t) => `<div class="crumbs">${t.chap.emoji} <a href="#/chuong/${t.chap.id}">${t.chap.title}</a></div>` + topicCard(t.chap, t)).join("")
+    : `<div class="card empty">Sổ tay đang trống. Trong mỗi chủ đề, bấm <b>☆ Lưu vào sổ tay</b> để thêm vào đây.</div>`}`;
+}
+
+function pageNotFound() { return `<div class="card empty">Không tìm thấy trang. <a href="#/">Về trang chủ</a></div>`; }
+
+/* ---------- định tuyến ---------- */
+function route() {
+  const h = location.hash.replace(/^#/, "") || "/";
+  const [path, qs] = h.split("?");
+  const parts = path.split("/").filter(Boolean);
+  const params = new URLSearchParams(qs || "");
+  let html, active = "home", scrollTo = null;
+  quizState = null;
+  if (!parts.length) html = pageHome();
+  else if (parts[0] === "chuong") { html = pageChapter(parts[1], parts[2]); active = "c:" + parts[1]; scrollTo = parts[2] ? "t-" + parts[2] : null; }
+  else if (parts[0] === "tim") { html = pageSearch(params.get("q") || ""); active = ""; }
+  else if (parts[0] === "de-thi") { html = pageExam(); active = "de-thi"; }
+  else if (parts[0] === "luyen") { html = pageQuizHome(parts[1]); active = "luyen"; }
+  else if (parts[0] === "so-tay") { html = pageNotebook(); active = "so-tay"; }
+  else html = pageNotFound();
+  const main = $("#main");
+  main.innerHTML = html;
+  sidebar(active);
+  $$(".bnav a[data-k]").forEach((x) => x.classList.toggle("on", x.dataset.k === (active.startsWith("c:") ? "chuong" : active)));
+  renderMath(main);
+  fitFormulas(main);
+  if (quizState) updateScore();
+  syncQuick(parts[0] === "chuong" ? parts[1] : "", parts[0] === "chuong" ? parts[2] || "" : "");
+  if (!parts.length) { fillChap($("#heroChap"), "", "Bấm để chọn…"); fillTopic($("#heroTopic"), ""); }
+  if (parts[0] === "tim") { const i = $("#sq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  tickCountdown();
+  document.body.classList.remove("nav-open");
+  if (scrollTo && document.getElementById(scrollTo)) {
+    const t = document.getElementById(scrollTo); t.scrollIntoView({ block: "start" }); t.style.borderColor = "var(--brand)";
+  } else if (parts[0] !== "tim") window.scrollTo(0, 0);
+  const title = $("h1", main); document.title = (title ? title.textContent.trim() + " · " : "") + "Trợ lý Toán 12";
+}
+
+/* ---------- sự kiện ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("copy")) {
+    const tex = decodeURIComponent(b.closest(".formula").dataset.tex);
+    (navigator.clipboard ? navigator.clipboard.writeText(tex) : Promise.reject()).then(() => toast("Đã chép công thức (dạng LaTeX)"), () => toast("Máy không cho phép chép tự động"));
+  }
+  if (b.dataset.save) { const k = b.dataset.save; saved.has(k) ? saved.delete(k) : saved.add(k); persist(); b.classList.toggle("saved", saved.has(k)); b.textContent = saved.has(k) ? "★ Đã lưu sổ tay" : "☆ Lưu vào sổ tay"; toast(saved.has(k) ? "Đã lưu vào sổ tay" : "Đã bỏ khỏi sổ tay"); sidebar(activeKey()); }
+  if (b.dataset.done) { const k = b.dataset.done; done.has(k) ? done.delete(k) : done.add(k); persist(); b.classList.toggle("on", done.has(k)); b.textContent = done.has(k) ? "✓ Đã ôn" : "○ Đánh dấu đã ôn"; sidebar(activeKey()); }
+  if (b.dataset.link) { const url = location.href.split("#")[0] + "#/chuong/" + b.dataset.link; navigator.clipboard?.writeText(url).then(() => toast("Đã chép liên kết, gửi cho bạn bè nhé")); }
+  if (b.dataset.lv != null) { store.set("lv", +b.dataset.lv); route(); }
+  handleQuizClick(e);
+});
+function activeKey() { const p = location.hash.split("?")[0].split("/"); return p[1] === "chuong" ? "c:" + p[2] : p[1] || "home"; }
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); location.hash = "#/tim"; }
+  if (e.key === "Escape") document.body.classList.remove("nav-open");
+});
+let st;
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "sq") return;
+  clearTimeout(st); st = setTimeout(() => { const v = e.target.value; history.replaceState(null, "", "#/tim?q=" + encodeURIComponent(v)); $("#sres").innerHTML = searchResults(v); renderMath($("#sres")); }, 200);
+});
+document.addEventListener("submit", (e) => { if (e.target.id === "sform") e.preventDefault(); });
+
+/* ---------- 2 thanh chọn: Chương → Bài / chủ đề ---------- */
+function fillChap(sel, cur, placeholder = "Chọn chương…") {
+  let n = 0;
+  sel.innerHTML = `<option value="">${placeholder}</option>` + GROUPS.map((g) => `<optgroup label="${g.name}">${g.ids.map(chap).map((c) => `<option value="${c.id}" ${c.id === cur ? "selected" : ""}>${++n}. ${c.title}</option>`).join("")}</optgroup>`).join("");
+}
+function fillTopic(sel, chapId, cur = "") {
+  const c = chap(chapId);
+  if (!c) { sel.innerHTML = `<option value="">← Chọn chương trước</option>`; sel.disabled = true; return; }
+  sel.disabled = false;
+  sel.innerHTML = `<option value="">Tất cả bài trong chương (${c.topics.length})</option>` + c.topics.map((t, i) => `<option value="${t.id}" ${t.id === cur ? "selected" : ""}>${i + 1}. ${t.title} · ${LEVELS[t.level][0]}</option>`).join("");
+}
+function syncQuick(chapId, topicId) { fillChap($("#selChap"), chapId); fillTopic($("#selTopic"), chapId, topicId); }
+$("#selChap").addEventListener("change", (e) => { const v = e.target.value; fillTopic($("#selTopic"), v); if (v) location.hash = "#/chuong/" + v; });
+$("#selTopic").addEventListener("change", (e) => { const c = $("#selChap").value, t = e.target.value; if (c) location.hash = "#/chuong/" + c + (t ? "/" + t : ""); });
+document.addEventListener("change", (e) => {
+  if (e.target.id === "heroChap") { fillTopic($("#heroTopic"), e.target.value); if (e.target.value) $("#heroTopic").focus(); }
+  if (e.target.id === "heroTopic" && e.target.value) location.hash = "#/chuong/" + $("#heroChap").value + "/" + e.target.value;
+});
+document.addEventListener("click", (e) => {
+  if (e.target.id !== "heroGo") return;
+  const c = $("#heroChap").value, t = $("#heroTopic").value;
+  if (!c) { toast("Em chọn chương trước nhé"); $("#heroChap").focus(); return; }
+  location.hash = "#/chuong/" + c + (t ? "/" + t : "");
+});
+const setTopH = () => document.documentElement.style.setProperty("--topH", $(".topbar").offsetHeight + "px");
+window.addEventListener("resize", setTopH); setTopH();
+$("#menubtn").onclick = () => document.body.classList.toggle("nav-open");
+$("#bnavMenu").onclick = (e) => { e.preventDefault(); document.body.classList.toggle("nav-open"); };
+$("#backdrop").onclick = () => document.body.classList.remove("nav-open");
+function applyPrefs() {
+  document.documentElement.dataset.theme = store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.style.setProperty("--fs", store.get("fs", innerWidth < 520 ? 16 : 17) + "px");
+  $("#themebtn").textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
+}
+$("#themebtn").onclick = () => { store.set("theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark"); applyPrefs(); };
+$("#fontbtn").onclick = () => { const s = [16, 17, 19, 21], cur = store.get("fs", 17); store.set("fs", s[(s.indexOf(cur) + 1) % s.length]); applyPrefs(); toast("Cỡ chữ: " + store.get("fs") + "px"); };
+window.addEventListener("hashchange", route);
+applyPrefs();
+route();
+window.addEventListener("load", () => { renderMath($("#main")); fitFormulas($("#main")); });
+
+</script>
+</body>
+</html>
